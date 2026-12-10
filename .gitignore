@@ -8,3 +8,5 @@ build/
 /.luarc.json
 
 .venv/
+
+**/*.quarto_ipynb
