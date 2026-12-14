@@ -90,7 +90,7 @@ frame_dict = {
 # | code-fold: true
 
 # Make a figure with 2 rows and 3 columns
-fig, ax = plt.subplots(2, 3, figsize=(12, 7))
+fig, ax = plt.subplots(2, 3, figsize=(12, 5.5))
 
 for i, (lab, frame) in enumerate(frame_dict.items()):
     r = i // 3
