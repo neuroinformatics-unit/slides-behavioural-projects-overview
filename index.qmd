@@ -1,12 +1,49 @@
 ---
-title: Open-source tools for tracking and quantifying animal movement
-subtitle: SWC/GCNU Neuroinformatics Unit
-author: Niko Sirmpilatze
+title: Open-source tools for tracking and quantifying animal
+subtitle: movement
+author: Niko Sirmpilatze, Neuroinformatics Unit
+date: 2026-12-16
 format:
   revealjs:
-    footer: "SWC Lab Meeting | 2026-12-16"
+    footer: "[neuroinformatics.dev/slides-behavioural-projects-overview](https://neuroinformatics.dev/slides-behavioural-projects-overview/)"
+links:
+   website: "https://movement.neuroinformatics.dev"
+   github: "https://github.com/neuroinformatics-unit/movement"
+   chat: "https://neuroinformatics.zulipchat.com/#narrow/stream/406001-Movement"
 ---
 
+## Measuring behaviour as movement {.smaller}
+
+Defining behaviour is tricky, but many have tried.
+
+> The total movements made by the intact animal [@tinbergen_study_1951].
+
+::: {.fragment}
+We can quantify *movements* through various tools:
+
+- 🎥 **Video cameras**
+- 📱 Inertial measurement units (IMUs)
+- 🛰️ GPS-based biologgers
+:::
+
+
+## From videos to motion {.smaller}
+
+::: {layout="[[30, 35, 35]]" layout-valign="bottom"}
+
+::: {.fragment fragment-index=1}
+![By danceinthesky, openverse.org](img/motion_capture.jpg)
+:::
+
+::: {.fragment fragment-index=1}
+![@ants_crispr_2017](img/ants_colored.jpeg)
+:::
+
+::: {.fragment fragment-index=2}
+![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
+:::
+
+:::
 
 ## Who are we?
 

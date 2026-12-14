@@ -8,6 +8,7 @@ execute:
 
 format:
   revealjs:
+    css: ["custom.css"]
     slide-number: c
     menu:
       numbers: true
