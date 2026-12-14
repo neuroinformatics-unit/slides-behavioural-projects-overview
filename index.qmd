@@ -136,23 +136,30 @@ reliably mixed and matched to different needs.
 Modern computational neuroethology workflow
 :::
 
+## Markerless pose estimation {.smaller}
 
-## Markerless pose estimation
+::::::: {.columns}
 
-
-:::: {.columns}
-
-::: {.column width="60%"}
+:::::: {.column width="50%"}
 ![](img/pose_tracking.png)
-:::
+::::::
 
-::: {.column width="40%"}
-![deeplabcut.org](img/MousereachGIF.gif)
-:::
-
+:::::: {.column width="50%"}
+<!-- r-stack overlays the GIFs so SLEAP replaces DLC in place -->
+::::: {.r-stack}
+:::: {.fragment .fade-out fragment-index=1}
+![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
 ::::
 
-:::: {.fragment}
+:::: {.fragment fragment-index=1}
+![[sleap.ai](https://sleap.ai/) [@pereira_sleap_2022]](img/sleap_video.gif)
+::::
+:::::
+::::::
+
+:::::::
+
+:::: {.fragment fragment-index=2}
 
 ::: {.callout-note}
 ## Supporting & teaching pose estimation tools at SWC
@@ -162,6 +169,29 @@ Modern computational neuroethology workflow
 :::
 
 ::::
+
+
+## Animal behaviour 🤝 computer vision {.smaller}
+
+
+![](img/gap_after_tracking_A.png){height="250"}
+  
+::: {.fragment}
+![](img/fields_converge_on_tracking.png){.absolute top=100 right=20  height="400"}
+:::
+
+
+## What happens after tracking? {.smaller}
+
+
+![](img/gap_after_tracking.png){height="250px"}
+
+::: {.incremental}
+- Lack of standardised data formats and tools
+- Lots of fragile 'in-house' scripts
+- Piles of un-analysed data
+:::
+
 
 ## What about other CV tasks? {.smaller}
 
@@ -177,29 +207,59 @@ Computer vision (CV) tasks other than pose estimation are less accessible.
 :::
 
 
-## What happens after tracking?
-
-
-![](img/gap_after_tracking.png)
-
-
 ## `movement` overview {.smaller}
 
 ![](img/movement_overview.png){height=450}
 
 
 ::: aside
-{{< fa download >}} ~60k downloads (PyPI + conda-forge)
+{{< fa download >}} >110k downloads (PyPI + conda-forge)
 
-{{< fa brands github >}} 26 code contributors, 50% from outside UCL
+{{< fa brands github >}} >60 code contributors
 
-{{< fa message >}} Public forum hosts 82 members across 53 threads
+{{< fa message >}} Public forum with >400 members
 :::
 
 ::: footer
 [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)
 :::
 
+
+## Dataset types
+
+::: {layout="[[33, 33, 33]]"}
+::: {.fragment fragment-index=1}
+![](img/poses_dataset_icon.png)
+:::
+::: {.fragment fragment-index=2}
+![](img/bboxes_dataset_icon.png)
+:::
+::: {.fragment fragment-index=3}
+![](img/masks_dataset_icon.png)
+:::
+:::
+
+::: aside
+See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
+:::
+
+## movement input/output
+
+::: {.r-stack}
+::: {.fragment fragment-index=1}
+![](img/movement_io_A.png){fig-align="center" width="1000px"}
+:::
+::: {.fragment fragment-index=2}
+![](img/movement_io_B.png){fig-align="center" width="1000px"}
+:::
+::: {.fragment fragment-index=3}
+![](img/movement_io_C.png){fig-align="center" width="1000px"}
+:::
+:::
+
+::: aside
+See [movement.neuroinformatics.dev/latest/user_guide/input_output.html](https://movement.neuroinformatics.dev/latest/user_guide/input_output.html)
+:::
 
 ## `movement` example applications {.smaller}
 
@@ -244,12 +304,78 @@ See also [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)
 [Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Elevated Plus Maze__ from *Loukia Katsouri* | __Pupil Tracking__ from *Sepi Keshavarzi*.
 :::
 
+
+## Scripting with movement
+
+
+::: {.fragment}
+```{.python code-line-numbers="5-7|9|11-13|15|17"}
+from movement.io import load_dataset
+from movement.filtering import rolling_filter
+from movement.kinematics import compute_speed
+
+ds = load_dataset(
+  "path/to/my_data.h5", source_software="DeepLabCut", fps=30
+)
+
+ds = ds.sel(time=slice(600, 2400))
+
+ds["position_smooth"] = rolling_filter(
+  ds["position"], window=5, statistic="median"
+)
+
+ds["speed"] = compute_speed(ds["position_smooth"])
+
+ds.to_netcdf("my_data_processed.nc")
+```
+:::
+
+##
+
+<iframe src="https://movement.neuroinformatics.dev/latest/examples/index.html" title="movement examples" style="max-height: 110%; max-width: 125%; width: 125%; height: 110%; transform: scale(0.8); transform-origin: top left;"></iframe>
+
+::: footer
+[movement.neuroinformatics.dev/latest/examples](https://movement.neuroinformatics.dev/latest/examples/index.html)
+:::
+
+
 ## `movement` GUI
 
 {{< video "img/gui_tracks_demo.mp4" aspect-ratio="16x9" >}}
 
 ::: footer
 [Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data) from *Ann Duan's Lab*.
+:::
+
+## Keeping it light {.smaller}
+
+::: {.r-stack}
+![](img/gap_after_tracking_movement.png){width="1000px"}
+:::
+
+::: {.fragment fragment-index=1}
+- {{< fa brands python >}} Package available on PyPI and conda-forge
+- {{< fa brands windows >}} | {{< fa brands apple >}} | {{< fa brands linux >}} Works across OSes 
+- {{< fa laptop >}} No dedicated GPU required
+:::
+
+::: aside
+See installation guide: [movement.neuroinformatics.dev/latest/user_guide/installation.html](https://movement.neuroinformatics.dev/latest/user_guide/installation.html)
+:::
+
+## Long-term vision {.smaller}
+
+`movement` as the *scikit-image* for animal motion data.
+
+![](img/Scientific-Python-Ecosystem_movement.png){height="420px"}
+
+::: {.fragment}
+
+::: {.callout-tip appearance="simple"} 
+If you prefer the R ecosystem, check out the [animovement](https://animovement.github.io/animovement/) toolbox
+by [Mikkel Roald-Arbøl](https://roald-arboel.com).
+:::
+
 :::
 
 ## `movement` outlook {.smaller}
@@ -311,6 +437,43 @@ Would love to hear your experiences with others!
 
 :thinking: Is there scope for collaborating on improving existing tools or
 developing a new robust, easy-to-use interface for behaviour segmentation?
+:::
+
+
+## Behaviour segmentation? {.smaller}
+
+::: {.r-stack}
+
+![](img/neuroethology_workflow_movement_A.png){width="1000px"}
+
+::: {.fragment fragment-index=1}
+![](img/neuroethology_workflow_movement_B.png){width="1000px"}
+:::
+
+::: {.fragment fragment-index=2}
+![](img/neuroethology_workflow_movement_everywhere.png){width="1000px"}
+:::
+
+:::
+
+::: {.fragment fragment-index=3 .absolute bottom="5%" right="5%" width="30%"}
+![[ethoml.github.io/VAME](https://ethoml.github.io/VAME)](img/VAME.gif){width="100%"}
+:::
+
+::: {.fragment fragment-index=3 .absolute bottom="5%" left="5%" width="10%"}
+![[docs.lisbet.ai](https://docs.lisbet.ai/en/latest/index.html)](img/lisbet_logo_dark.png){width="100%"}
+:::
+
+## Aligning data streams {.smaller}
+
+::: {.r-stack}
+
+![](img/neuroethology_workflow_movement_B.png){width="1000px"}
+
+::: {.fragment}
+![](img/neuroethology_workflow_movement_C.png){width="1000px"}
+:::
+
 :::
 
 ## Some remaining challenges {.smaller}
