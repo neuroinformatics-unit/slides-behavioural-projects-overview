@@ -1,18 +1,18 @@
 ---
-title: Behavioural Projects Overview
+title: Open-source tools for tracking and quantifying animal movement
 subtitle: SWC/GCNU Neuroinformatics Unit
-author: Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
+author: Niko Sirmpilatze
 format:
   revealjs:
-    footer: "IBL-AIND-NIU retreat | 2025-10-15"
+    footer: "SWC Lab Meeting | 2026-12-16"
 ---
 
 
-## RSEs working on behaviour
+## Who are we?
 
 ::: {layout-nrow=1}
 
-![Niko Sirmpilatze](img/niko_sirmpilatze.png)
+![Niko Sirmpilatze](img/niko_sirmpilatze.jpeg)
 
 ![Sofía Miñano](img/sofia_minano.png)
 
