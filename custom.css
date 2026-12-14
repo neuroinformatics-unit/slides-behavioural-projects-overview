@@ -1,12 +1,26 @@
-/* Invert title/subtitle hierarchy on the title slide:
-   the subtitle ("movement") is visually the title, the h1 text is the subtitle. */
+/* Title slide: the subtitle ("movement") is styled as the headline,
+   with the title text as a lead-in h1 above it
+   and the author byline in italic NIU green below it. */
 #title-slide .title {
   font-size: 1em;
   font-weight: 400;
-  margin-top: 0;
+  color: #555;
+  margin: 0;
 }
 #title-slide .subtitle {
-  font-size: 2.2em;
-  font-weight: 600;
-  margin-bottom: 0.5em;
+  font-size: 2.61em;
+  font-weight: 700;
+  color: #1E1E1E;
+  margin: 0.1em 0 0.3em;
+}
+#title-slide .quarto-title-author-name {
+  font-size: 0.7em;
+  font-style: italic;
+  font-weight: 400;
+  color: #03A062;
+  margin: 0;
+}
+/* The date is shown in the footer instead */
+#title-slide .date {
+  display: none;
 }

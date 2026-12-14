@@ -1,11 +1,12 @@
 ---
 title: Open-source tools for tracking and quantifying animal
 subtitle: movement
+pagetitle: Open-source tools for tracking and quantifying animal movement
 author: Niko Sirmpilatze, Neuroinformatics Unit
 date: 2026-12-16
 format:
   revealjs:
-    footer: "[neuroinformatics.dev/slides-behavioural-projects-overview](https://neuroinformatics.dev/slides-behavioural-projects-overview/)"
+    footer: "SWC Lab Meeting · 2026-12-16"
 links:
    website: "https://movement.neuroinformatics.dev"
    github: "https://github.com/neuroinformatics-unit/movement"
