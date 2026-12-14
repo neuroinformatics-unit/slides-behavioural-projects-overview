@@ -349,3 +349,10 @@ Determine & share best practices for video compression.
 
 - {{< fa globe >}} https://animals-in-motion.neuroinformatics.dev/
 - {{< fa brands github >}} https://github.com/neuroinformatics-unit/course-animals-in-motion
+
+
+## References {.smaller}
+
+::: {#refs}
+:::
+
