@@ -31,21 +31,60 @@ We can quantify *movements* through various tools:
 
 ## From videos to motion {.smaller}
 
-::: {layout="[[30, 35, 35]]" layout-valign="bottom"}
+::: {layout="[[45, 55], [100]]" layout-valign="bottom"}
 
 ::: {.fragment fragment-index=1}
-![By danceinthesky, openverse.org](img/motion_capture.jpg)
+![By danceinthesky, openverse.org](img/motion_capture.jpg){height="190"}
 :::
 
 ::: {.fragment fragment-index=1}
-![@ants_crispr_2017](img/ants_colored.jpeg)
+![@ants_crispr_2017](img/ants_colored.jpeg){height="190"}
 :::
 
 ::: {.fragment fragment-index=2}
-![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
+![@mathis_primer_2020](img/from_pixels_to_keypoints.png){width="75%"}
 :::
 
 :::
+
+## Markerless pose estimation {.smaller}
+
+::::::: {.columns}
+
+:::::: {.column width="50%"}
+![](img/pose_tracking.png)
+::::::
+
+:::::: {.column width="50%"}
+<!-- r-stack overlays the GIFs so SLEAP replaces DLC in place -->
+::::: {.r-stack}
+:::: {.fragment .fade-out fragment-index=1}
+![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
+::::
+
+:::: {.fragment fragment-index=1}
+![[sleap.ai](https://sleap.ai/) [@pereira_sleap_2022]](img/sleap_video.gif)
+::::
+:::::
+::::::
+
+:::::::
+
+
+## Animal behaviour 🤝 computer vision {.smaller}
+
+
+![](img/gap_after_tracking_A.png){height="250"}
+  
+::: {.fragment}
+![](img/fields_converge_on_tracking.png){.absolute top=100 right=20  height="400"}
+:::
+
+
+## Modern computational ethology {.smaller}
+
+![](img/neuroethology_workflow.png){height=550}
+
 
 ## Who are we?
 
@@ -127,58 +166,6 @@ reliably mixed and matched to different needs.
   - **Support and teach existing tools.**
 - Which needs are not covered?
   - **Develop new tools.**
-:::
-
-## Common workflows
-
-![](img/neuroethology_workflow.png){height=500}
-
-::: footer
-Modern computational neuroethology workflow
-:::
-
-## Markerless pose estimation {.smaller}
-
-::::::: {.columns}
-
-:::::: {.column width="50%"}
-![](img/pose_tracking.png)
-::::::
-
-:::::: {.column width="50%"}
-<!-- r-stack overlays the GIFs so SLEAP replaces DLC in place -->
-::::: {.r-stack}
-:::: {.fragment .fade-out fragment-index=1}
-![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
-::::
-
-:::: {.fragment fragment-index=1}
-![[sleap.ai](https://sleap.ai/) [@pereira_sleap_2022]](img/sleap_video.gif)
-::::
-:::::
-::::::
-
-:::::::
-
-:::: {.fragment fragment-index=2}
-
-::: {.callout-note}
-## Supporting & teaching pose estimation tools at SWC
-
-- We have deployed [DeepLabCut](https://www.mackenziemathislab.org/deeplabcut) & [SLEAP](https://sleap.ai/) as [HPC modules](https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html).
-- We provide regular [hands-on training on using SLEAP](https://animals-in-motion.neuroinformatics.dev/latest/03-sleap-tutorial.html).
-:::
-
-::::
-
-
-## Animal behaviour 🤝 computer vision {.smaller}
-
-
-![](img/gap_after_tracking_A.png){height="250"}
-  
-::: {.fragment}
-![](img/fields_converge_on_tracking.png){.absolute top=100 right=20  height="400"}
 :::
 
 
@@ -494,6 +481,16 @@ Determine & share best practices for video compression.
 
 - Can we leverage self-supervised pre-training like [beast](https://github.com/paninski-lab/beast)?
 - *Sofía* would be interested in making `beast` more plug-and-play for various CV tasks.
+:::
+
+## Teaching
+
+
+::: {.callout-note}
+## Supporting & teaching pose estimation tools at SWC
+
+- We have deployed [DeepLabCut](https://www.mackenziemathislab.org/deeplabcut) & [SLEAP](https://sleap.ai/) as [HPC modules](https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html).
+- We provide regular [hands-on training on using SLEAP](https://animals-in-motion.neuroinformatics.dev/latest/03-sleap-tutorial.html).
 :::
 
 

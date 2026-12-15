@@ -24,3 +24,8 @@
 #title-slide .date {
   display: none;
 }
+
+/* Centre image captions under their images */
+.reveal figure figcaption {
+  text-align: center;
+}
