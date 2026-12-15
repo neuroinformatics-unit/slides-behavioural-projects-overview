@@ -591,23 +591,42 @@ Aug 9-20 2027, at SWC. **Applications are open**!
 [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/latest/)
 :::
 
-## Links {.smaller}
+## Get involved {.smaller}
 
-#### {{< fa brands python >}} `movement` 
+<!-- One row per project (styled by .link-row in custom.css), appearing one by one.
+     poseinterface has no logo, so it uses its benchmark figure. -->
+::: {.link-row .fragment}
+![](img/movement_logo.png){style="height: 110px; width: auto;"}
 
-- {{< fa globe >}} https://movement.neuroinformatics.dev/
-- {{< fa brands github >}} https://github.com/neuroinformatics-unit/movement
+::: {}
+**movement**<br>
+{{< fa globe >}} [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)<br>
+{{< fa brands github >}} [neuroinformatics-unit/movement](https://github.com/neuroinformatics-unit/movement)<br>
+{{< fa hand-point-right >}} Try it and give use feedback.
+:::
+:::
 
-#### {{< fa brands python >}} `poseinterface`
+::: {.link-row .fragment}
+![](img/pose_benchmark_freely-moving_notitle.png){style="width: 260px; height: auto;"}
 
-- {{< fa globe >}} https://poseinterface.neuroinformatics.dev/
-- {{< fa brands github >}} https://github.com/neuroinformatics-unit/poseinterface
+::: {}
+**poseinterface**<br>
+{{< fa globe >}} [poseinterface.neuroinformatics.dev](https://poseinterface.neuroinformatics.dev/)<br>
+{{< fa brands github >}} [neuroinformatics-unit/poseinterface](https://github.com/neuroinformatics-unit/poseinterface)<br>
+{{< fa hand-point-right >}} Let me know if you can contribute data.
+:::
+:::
 
-#### {{< fa book-open >}} `animals-in-motion`
+::: {.link-row .fragment}
+![](img/animals-in-motion-logo.png){style="height: 110px; width: auto;"}
 
-- {{< fa globe >}} https://animals-in-motion.neuroinformatics.dev/
-- {{< fa brands github >}} https://github.com/neuroinformatics-unit/course-animals-in-motion
-
+::: {}
+**Animals in Motion**<br>
+{{< fa globe >}} [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/)<br>
+{{< fa brands github >}} [neuroinformatics-unit/course-animals-in-motion](https://github.com/neuroinformatics-unit/course-animals-in-motion)<br>
+{{< fa hand-point-right >}} Spread the word and apply for the 2027 edition.
+:::
+:::
 
 ## References {.smaller}
 

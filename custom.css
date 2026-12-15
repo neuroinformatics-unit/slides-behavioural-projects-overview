@@ -29,3 +29,19 @@
 .reveal figure figcaption {
   text-align: center;
 }
+
+/* Links slide: one row per project, image (left) | name and links (right) */
+.reveal .link-row {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  align-items: center;
+  column-gap: 30px;
+  margin-top: 35px;
+  text-align: center;
+}
+.reveal .link-row > div {
+  text-align: left;
+}
+.reveal .link-row p {
+  margin: 0;
+}
