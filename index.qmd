@@ -378,29 +378,48 @@ Also in [movement.kinematics](https://movement.neuroinformatics.dev/latest/api/m
 :::
 
 
-## Scripting with movement
+## Scripting with `movement` {.smaller}
 
 
-::: {.fragment}
-```{.python code-line-numbers="5-7|9|11-13|15|17"}
-from movement.io import load_dataset
+```{python}
+#| echo: false
+#| output: false
+# file_path (the octagon sample) and show_repr come from the "A movement dataset" slide
 from movement.filtering import rolling_filter
 from movement.kinematics import compute_speed
+```
 
-ds = load_dataset(
-  "path/to/my_data.h5", source_software="DeepLabCut", fps=30
-)
+::: {.fragment}
+```{python}
+#| echo: true
+#| output: false
+#| code-line-numbers: "1|3|5|7"
+ds = load_dataset(file_path, source_software="SLEAP", fps=50)
 
-ds = ds.sel(time=slice(600, 2400))
+ds = ds.sel(individual="1", keypoint=["Nose", "BodyUpper", "TailBase"])
 
-ds["position_smooth"] = rolling_filter(
-  ds["position"], window=5, statistic="median"
-)
+ds["position_smooth"] = rolling_filter(ds["position"], window=5, statistic="median")
 
 ds["speed"] = compute_speed(ds["position_smooth"])
-
-ds.to_netcdf("my_data_processed.nc")
 ```
+:::
+
+::: {.fragment}
+```{python}
+#| echo: false
+show_repr(ds, height=300)
+```
+:::
+
+::: {.fragment}
+<!-- Shown, not run -->
+```{.python code-line-numbers="false"}
+save_dataset(ds, "my_data_processed.nc")
+```
+:::
+
+::: footer
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Octagon__ from *Mehul Rastogi*.
 :::
 
 ##
