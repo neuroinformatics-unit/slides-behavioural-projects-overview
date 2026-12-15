@@ -671,7 +671,33 @@ Should we adopt point trackers like [TAPIR](https://deepmind-tapir.github.io/) o
 Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://poseinterface.neuroinformatics.dev/about.html)
 :::
 
-## Who's involved? {.smaller}
+## Call for data {.smaller}
+
+<!-- DRAFT wording: what PoseMark needs from SWC right now, and what contributors get -->
+:::: {.columns}
+::: {.column width="42%"}
+{{< fa database >}} **PoseMark**, a benchmark corpus with annotated videos.
+
+![](img/poseinterface_overview_data.png){height=380}
+:::
+
+::: {.column width="45%" .fragment}
+**What we're looking for**
+
+- {{< fa video >}} Single mouse, freely moving.
+- {{< fa tags >}} Already lablelled frames and a trained pose estimation model.
+- {{< fa lock-open >}} Happy for the data to become public (with attribution).
+
+::: {.fragment}
+**What's in it for you**
+
+- {{< fa flask >}} Easier to run experiments on your data.
+- {{< fa arrow-trend-up >}} Better models optimised for your setup.
+:::
+:::
+::::
+
+## The `poseinterface` team {.smaller}
 
 [IBL-Core](https://iblcore.org)\
 Matt Whiteway
@@ -683,7 +709,7 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo, Adam Tyson
 Sharmi Seshamani, Shailaja Akella, Hilda Azimi
 
 
-::: {.fragment}
+::: {style="margin-top: 40px;"}
 ::: {.callout-tip appearance="minimal"}
 - {{< fa globe >}} Website: [poseinterface.neuroinformatics.dev](https://poseinterface.neuroinformatics.dev)
 - {{< fa comments >}} Discussion forum: [neuroinformatics.zulipchat.com](https://neuroinformatics.zulipchat.com/#narrow/channel/617946-PoseInterface)
