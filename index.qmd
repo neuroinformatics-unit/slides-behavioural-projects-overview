@@ -455,6 +455,60 @@ Mention collaboration with Sepi's lab and ARC.
 
 Mention what you can compute with them later.
 
+## The broader picture {.smaller}
+
+::: {.r-stack}
+![](img/neuroethology_workflow_1_video.png){height=550}
+
+![](img/neuroethology_workflow_2_computer_vision.png){height=550}
+
+![](img/neuroethology_workflow_3_motion_quantification.png){.fragment height=550}
+
+![](img/neuroethology_workflow_4_behaviour_segmentation.png){.fragment height=550}
+
+![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
+:::
+
+
+## Combining with neural time series {.smaller}
+
+<!-- Same canvas and size as "The broader picture", so the right column stays put -->
+::: {.r-stack}
+![](img/neuroethology_workflow_neural_column.png){height=550}
+:::
+
+![](img/movement_logo.png){.absolute top=143 left=550 height=100}
+
+![](img/pynapple_logo.png){.absolute top=471 left=513 height=50}
+
+<!-- The diagram fills the canvas, so the text is placed absolutely (top = vertical offset) -->
+::: {.absolute top=115 left=0 width=480 .incremental}
+- Export any `movement` variable to [pynapple](https://pynapple.org/).
+- Compute tuning curves: place cells, head direction cells, etc.
+- {{< fa person-digging >}} [In the works](https://github.com/neuroinformatics-unit/movement/pull/1225), expect a release in early 2027.
+
+:::
+
+
+## Behaviour segmentation? {.smaller}
+
+<!-- Same canvas and size as "The broader picture"; logos are layers on that canvas -->
+::: {.r-stack}
+![](img/neuroethology_workflow_segmentation_base.png){height=550}
+
+![](img/neuroethology_workflow_segmentation_movement_tracks.png){.fragment fragment-index=1 height=550}
+
+![](img/neuroethology_workflow_segmentation_movement_kinematics.png){.fragment fragment-index=3 height=550}
+:::
+
+::: {.fragment fragment-index=2 .absolute top=305 left=90 width=100}
+![[docs.lisbet.ai](https://docs.lisbet.ai/en/latest/index.html)](img/lisbet_logo_dark.png){width="100%"}
+:::
+
+::: {.fragment fragment-index=2 .absolute top=485 left=15 width=250}
+![[ethoml.github.io/VAME](https://ethoml.github.io/VAME)](img/VAME.gif){width="100%"}
+:::
+
 ## Built on scientific Python {.smaller}
 
 `movement` as the *scikit-image* for animal motion data.
@@ -513,101 +567,6 @@ Mention what you can compute with them later.
 ![](img/movement_supporters.png){.absolute bottom=40 left=0 right=0 style="margin: 0 auto; width: 85%;"}
 
 
-## Modern computational ethology {.smaller}
-
-::: {.r-stack}
-![](img/neuroethology_workflow_1_video.png){height=550}
-
-![](img/neuroethology_workflow_2_computer_vision.png){height=550}
-
-![](img/neuroethology_workflow_3_motion_quantification.png){.fragment height=550}
-
-![](img/neuroethology_workflow_4_behaviour_segmentation.png){.fragment height=550}
-
-![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
-:::
-
-## What about behaviour segmentation? {.smaller}
-
-:::: {columns}
-
-::: {.column width="50%"}
-![](img/behaviour_segmentation.png)
-:::
-
-::: {.column width="50%"}
-We have explored some existing tools:
-
-- [keypoint-moseq](https://keypoint-moseq.readthedocs.io/en/latest/) (unsupervised)
-- [JABS-behavior-classifier](https://github.com/KumarLabJax/JABS-behavior-classifier) (supervised)
-
-Would love to hear your experiences with others!
-:::
-
-::::
-
-::: {.callout-note}
-## No single go-to solution yet
-
-:thinking: Is there scope for collaborating on improving existing tools or
-developing a new robust, easy-to-use interface for behaviour segmentation?
-:::
-
-
-## Behaviour segmentation? {.smaller}
-
-::: {.r-stack}
-
-![](img/neuroethology_workflow_movement_A.png){width="1000px"}
-
-::: {.fragment fragment-index=1}
-![](img/neuroethology_workflow_movement_B.png){width="1000px"}
-:::
-
-::: {.fragment fragment-index=2}
-![](img/neuroethology_workflow_movement_everywhere.png){width="1000px"}
-:::
-
-:::
-
-::: {.fragment fragment-index=3 .absolute bottom="5%" right="5%" width="30%"}
-![[ethoml.github.io/VAME](https://ethoml.github.io/VAME)](img/VAME.gif){width="100%"}
-:::
-
-::: {.fragment fragment-index=3 .absolute bottom="5%" left="5%" width="10%"}
-![[docs.lisbet.ai](https://docs.lisbet.ai/en/latest/index.html)](img/lisbet_logo_dark.png){width="100%"}
-:::
-
-## Aligning data streams {.smaller}
-
-::: {.r-stack}
-
-![](img/neuroethology_workflow_movement_B.png){width="1000px"}
-
-::: {.fragment}
-![](img/neuroethology_workflow_movement_C.png){width="1000px"}
-:::
-
-:::
-
-## Some remaining challenges {.smaller}
-
-::: {.fragment fragment-index=1}
-**1. We are generating and storing vast amounts of video data.**
-
-Determine & share best practices for video compression.
-:::
-
-::: {.fragment fragment-index=1}
-![](img/video_processing.png){height=200}
-:::
-
-::: {.fragment fragment-index=2}
-**2. Requirements for manual data annotation are honerous.**
-
-- Can we leverage self-supervised pre-training like [beast](https://github.com/paninski-lab/beast)?
-- *Sofía* would be interested in making `beast` more plug-and-play for various CV tasks.
-:::
 
 ## Links {.smaller}
 
@@ -615,6 +574,11 @@ Determine & share best practices for video compression.
 
 - {{< fa globe >}} https://movement.neuroinformatics.dev/
 - {{< fa brands github >}} https://github.com/neuroinformatics-unit/movement
+
+#### {{< fa brands python >}} `poseinterface`
+
+- {{< fa globe >}} https://poseinterface.neuroinformatics.dev/
+- {{< fa brands github >}} https://github.com/neuroinformatics-unit/poseinterface
 
 #### {{< fa book-open >}} `animals-in-motion`
 
