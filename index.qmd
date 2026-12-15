@@ -338,7 +338,8 @@ See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html]
 :::
 
 ::: {.column width="40%" .fragment fragment-index=1}
-<!-- The steps behind the cleaned trace (movement-figures, clean_viz_data.py::clean_epm) -->
+Using [movement.filtering](https://movement.neuroinformatics.dev/latest/api/movement.filtering.html):
+
 1. Drop points with low confidence
 2. Smooth with a rolling median
 3. Fill short gaps by linear interpolation
@@ -350,47 +351,30 @@ See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html]
 :::
 
 
-## `movement` example applications {.smaller}
+## Quantifying motion {.smaller}
 
-::: {layout="[[25, 25, 20, 20], [40, 20, 40]]"}
-
-::: {.fragment fragment-index=2}
-![](img/centroid_trajectory.png)
+<!-- From the movement showcase video (movement-figures, s03_quantify, cache/bees): two bees, 2 s window.
+     The still is the window's last frame, with skeletons -->
+::: {.columns}
+::: {.column width="30%"}
+![](img/movement_bees_still.png){style="margin-top: 40px;"}
 :::
 
-::: {.fragment fragment-index=2}
-![](img/occupancy_heatmap.png)
+::: {.column width="70%"}
+::: {.r-stack}
+![](img/movement_bees_metrics_1.png){.fragment}
+
+![](img/movement_bees_metrics_2.png){.fragment}
+:::
+:::
 :::
 
-::: {.fragment fragment-index=3}
-![](img/rois.png)
+::: {.fragment}
+Also in [movement.kinematics](https://movement.neuroinformatics.dev/latest/api/movement.kinematics.html): acceleration, angular velocity, path length and sinuosity, and more …
 :::
-
-::: {.fragment fragment-index=3}
-![](img/head_direction_angle.png)
-:::
-
-::: {.fragment fragment-index=1}
-![](img/raw_vs_clean.png)
-:::
-
-::: {.fragment fragment-index=4}
-![](img/pupil_keypoints.png)
-:::
-
-::: {.fragment fragment-index=4}
-![](img/pupil_velocity_black.png)
-:::
-
-:::
-
-::: aside
-See also [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/) > Examples
-:::
-
 
 ::: footer
-[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Elevated Plus Maze__ from *Loukia Katsouri* | __Pupil Tracking__ from *Sepi Keshavarzi*.
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Two bees__ from *Pereira et al., Nature Methods, 2022*.
 :::
 
 
@@ -477,41 +461,6 @@ by [Mikkel Roald-Arbøl](https://roald-arboel.com).
 
 :::
 
-
-## `movement` outlook {.smaller}
-
-:::: {columns}
-
-::: {.column width="70%"}
-
-::: {.fragment fragment-index=1}
-More advanced methods for outlier detection & smoothing
-
-- :hourglass_flowing_sand: [EKS](https://github.com/paninski-lab/eks) > `movement` data loader (in progress, [PR #670](https://github.com/neuroinformatics-unit/movement/pull/670))
-- :thinking: Incorporate approaches from [LightningPose](https://lightning-pose.readthedocs.io/en/latest/) & [EKS](https://github.com/paninski-lab/eks)
-:::
-
-::: {.fragment fragment-index=2}
-Modules for specialised applications
-
-- :thinking: gait analysis, pupillometry, collective behaviour
-:::
-
-::: {.fragment fragment-index=3}
-Integration with tools for neurophysiological data analysis
-
-- :thinking: Leverage [NWB](https://nwb.org/) + [pynapple](https://pynapple.org/)
-:::
-
-:::
-
-::: {.column width="30%" .fragment fragment-index=3}
-
-![](img/neural_behaviour_correlation.png)
-
-:::
-
-::::
 
 
 ## Standardised data representation {.smaller}
