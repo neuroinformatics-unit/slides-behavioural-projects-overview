@@ -109,7 +109,7 @@ RSEs working with behaviour at the [Neuroinformatics Unit](https://neuroinformat
 :::
 
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip appearance="minimal"}
 ## Our goal
 
 Help researchers (at SWC and beyond) get the most out of animal tracking tools
@@ -172,7 +172,7 @@ plt.show()
 
 ## Our strategy
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip appearance="minimal"}
 ## A single standardised workflow won't do
 
 We need general-purpose, versatile, interoperable tools that can be
@@ -558,7 +558,7 @@ Mention what you can compute with them later.
 
 
 ::: {.fragment}
-::: {.callout-tip appearance="simple"}
+::: {.callout-tip appearance="minimal"}
 ## Join the `movement`
 
 - {{< fa globe >}} Website: [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev)
@@ -671,13 +671,42 @@ Should we adopt point trackers like [TAPIR](https://deepmind-tapir.github.io/) o
 Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://poseinterface.neuroinformatics.dev/about.html)
 :::
 
+## Who's involved? {.smaller}
+
+[IBL-Core](https://iblcore.org)\
+Matt Whiteway
+
+[Neuroinformatics Unit (NIU), Sainsbury Wellcome Centre](https://neuroinformatics.dev)\
+Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo, Adam Tyson
+
+[Allen Institute / Neural Dynamics (AIND)](https://www.allenneuraldynamics.org)\
+Sharmi Seshamani, Shailaja Akella, Hilda Azimi
+
+
+::: {.fragment}
+::: {.callout-tip appearance="minimal"}
+- {{< fa globe >}} Website: [poseinterface.neuroinformatics.dev](https://poseinterface.neuroinformatics.dev)
+- {{< fa comments >}} Discussion forum: [neuroinformatics.zulipchat.com](https://neuroinformatics.zulipchat.com/#narrow/channel/617946-PoseInterface)
+- {{< fa brands github >}} GitHub: [neuroinformatics-unit/poseinterface](https://github.com/neuroinformatics-unit/poseinterface)
+:::
+:::
+
+<!-- Same logo row as "Back to square 1" -->
+::: {.absolute bottom=10 left=0 right=0 style="display: flex; justify-content: space-around; align-items: center;"}
+![](img/ibl-core-logo.svg){height=90}
+
+![](img/SWC_Logo_4C_Blue.png){height=55}
+
+![](img/aind_logo_dark.svg){height=55}
+:::
+
 ## Animals in Motion {.smaller}
 
 Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/).
 
 ![](img/handbook-scope.png){height=400 fig-align="center"}
 
-::: {.callout-tip appearance="simple" .fragment}
+::: {.callout-tip appearance="minimal" .fragment}
 Part of [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
 Aug 9-20 2027, at SWC. **Applications are open**!
 :::
@@ -704,7 +733,7 @@ Aug 9-20 2027, at SWC. **Applications are open**!
 **movement**<br>
 {{< fa globe >}} [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)<br>
 {{< fa brands github >}} [neuroinformatics-unit/movement](https://github.com/neuroinformatics-unit/movement)<br>
-{{< fa hand-point-right >}} Try it and give use feedback.
+{{< fa hand-point-right >}} Try it and give us feedback.
 :::
 :::
 
