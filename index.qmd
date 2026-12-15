@@ -108,36 +108,12 @@ RSEs working with behaviour at the [Neuroinformatics Unit](https://neuroinformat
 ![Chang Huan Lo](img/chang_huan_lo.png){height=150}
 :::
 
-:::: {.columns}
 
-::: {.column width="50%" .fragment}
-#### Our goal
+::: {.callout-note appearance="simple"}
+## Our goal
 
-Help researchers get the most out of animal tracking tools and
-extract reproducible, interpretable measures of behaviour.
-:::
-
-::: {.column width="50%" .fragment}
-#### Our starting point
-
-Mapping how labs track and analyse behaviour across the field and at SWC.
-:::
-
-::::
-
-
-## Modern computational ethology {.smaller}
-
-::: {.r-stack}
-![](img/neuroethology_workflow_1_video.png){height=550}
-
-![](img/neuroethology_workflow_2_computer_vision.png){height=550}
-
-![](img/neuroethology_workflow_3_motion_quantification.png){.fragment height=550}
-
-![](img/neuroethology_workflow_4_behaviour_segmentation.png){.fragment height=550}
-
-![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
+Help researchers (at SWC and beyond) get the most out of animal tracking tools
+and extract reproducible, interpretable measures of behaviour.
 :::
 
 
@@ -196,7 +172,7 @@ plt.show()
 
 ## Our strategy
 
-::: {.callout-note}
+::: {.callout-note appearance="simple"}
 ## A single standardised workflow won't do
 
 We need general-purpose, versatile, interoperable tools that can be
@@ -211,6 +187,22 @@ reliably mixed and matched to different needs.
 :::
 
 
+## Supporting pose estimation at SWC
+
+<!-- Same-size layers: DLC+SLEAP logos give way to SLEAP alone when the bullets appear -->
+::: {.r-stack}
+![](img/neuroethology_workflow_pose_base.png){height=320}
+
+![](img/neuroethology_workflow_pose_logos_dlc_sleap.png){.fragment .fade-out fragment-index=1 height=320}
+
+![](img/neuroethology_workflow_pose_logo_sleap.png){.fragment fragment-index=1 height=320}
+:::
+
+::: {.fragment fragment-index=1}
+- We have deployed [SLEAP](https://sleap.ai/) as an [HPC module](https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html).
+- We provide regular [hands-on training on using SLEAP](https://animals-in-motion.neuroinformatics.dev/latest/03-sleap-tutorial.html).
+:::
+
 ## What happens after tracking? {.smaller}
 
 
@@ -222,41 +214,13 @@ reliably mixed and matched to different needs.
 - Piles of un-analysed data
 :::
 
-
 ## `movement` overview {.smaller}
 
-![](img/movement_overview.png){height=450}
+![](img/movement_overview.png){height=550}
 
-
-::: aside
-{{< fa download >}} >110k downloads (PyPI + conda-forge)
-
-{{< fa brands github >}} >60 code contributors
-
-{{< fa message >}} Public forum with >400 members
-:::
 
 ::: footer
 [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)
-:::
-
-
-## Dataset types
-
-::: {layout="[[33, 33, 33]]"}
-::: {.fragment fragment-index=1}
-![](img/poses_dataset_icon.png)
-:::
-::: {.fragment fragment-index=2}
-![](img/bboxes_dataset_icon.png)
-:::
-::: {.fragment fragment-index=3}
-![](img/masks_dataset_icon.png)
-:::
-:::
-
-::: aside
-See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
 :::
 
 ## movement input/output
@@ -275,6 +239,25 @@ See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](http
 
 ::: aside
 See [movement.neuroinformatics.dev/latest/user_guide/input_output.html](https://movement.neuroinformatics.dev/latest/user_guide/input_output.html)
+:::
+
+
+## Standardised data representation {.smaller}
+
+::: {layout="[[33, 33, 33]]"}
+::: {.fragment fragment-index=1}
+![](img/poses_dataset_icon.png)
+:::
+::: {.fragment fragment-index=2}
+![](img/bboxes_dataset_icon.png)
+:::
+::: {.fragment fragment-index=3}
+![](img/masks_dataset_icon.png)
+:::
+:::
+
+::: aside
+See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
 :::
 
 ## `movement` example applications {.smaller}
@@ -379,6 +362,16 @@ ds.to_netcdf("my_data_processed.nc")
 See installation guide: [movement.neuroinformatics.dev/latest/user_guide/installation.html](https://movement.neuroinformatics.dev/latest/user_guide/installation.html)
 :::
 
+## `movement` Community {.smaller}
+
+::: aside
+{{< fa download >}} >110k downloads (PyPI + conda-forge)
+
+{{< fa brands github >}} >60 code contributors
+
+{{< fa message >}} Public forum with >400 members
+:::
+
 ## Long-term vision {.smaller}
 
 `movement` as the *scikit-image* for animal motion data.
@@ -393,6 +386,7 @@ by [Mikkel Roald-Arbøl](https://roald-arboel.com).
 :::
 
 :::
+
 
 ## `movement` outlook {.smaller}
 
@@ -428,6 +422,20 @@ Integration with tools for neurophysiological data analysis
 :::
 
 ::::
+
+## Modern computational ethology {.smaller}
+
+::: {.r-stack}
+![](img/neuroethology_workflow_1_video.png){height=550}
+
+![](img/neuroethology_workflow_2_computer_vision.png){height=550}
+
+![](img/neuroethology_workflow_3_motion_quantification.png){.fragment height=550}
+
+![](img/neuroethology_workflow_4_behaviour_segmentation.png){.fragment height=550}
+
+![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
+:::
 
 ## What about behaviour segmentation? {.smaller}
 
@@ -510,17 +518,6 @@ Determine & share best practices for video compression.
 - Can we leverage self-supervised pre-training like [beast](https://github.com/paninski-lab/beast)?
 - *Sofía* would be interested in making `beast` more plug-and-play for various CV tasks.
 :::
-
-## Teaching
-
-
-::: {.callout-note}
-## Supporting & teaching pose estimation tools at SWC
-
-- We have deployed [DeepLabCut](https://www.mackenziemathislab.org/deeplabcut) & [SLEAP](https://sleap.ai/) as [HPC modules](https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html).
-- We provide regular [hands-on training on using SLEAP](https://animals-in-motion.neuroinformatics.dev/latest/03-sleap-tutorial.html).
-:::
-
 
 ## Links {.smaller}
 
