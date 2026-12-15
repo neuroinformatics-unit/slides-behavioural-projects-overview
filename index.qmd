@@ -569,6 +569,108 @@ Mention what you can compute with them later.
 
 ![](img/movement_supporters.png){.absolute bottom=40 left=0 right=0 style="margin: 0 auto; width: 85%;"}
 
+## Back to square 1 {.smaller}
+
+<!-- Left column is identical on the next slide, apart from the networks -->
+:::: {.columns}
+::: {.column width="50%"}
+Pose estimation is great, but...
+
+![](img/neuroethology_workflow_pose_nn.png){width="100%" style="margin-top: 20px;"}
+:::
+
+::: {.column width="50%" .fragment}
+It doesn't solve all problems:
+
+- Struggles with occlusions and multi-animal identity tracking.
+- Labelling training frames is still laborious.
+- Models don't generalise across setups and labs.
+:::
+::::
+
+<!-- Institutes whose RSEs discussed these problems (AIND logo recoloured from white for a light slide) -->
+::: {.absolute bottom=10 left=0 right=0 style="display: flex; justify-content: space-around; align-items: center;"}
+![](img/ibl-core-logo.svg){height=90}
+
+![](img/SWC_Logo_4C_Blue.png){height=55}
+
+![](img/aind_logo_dark.svg){height=55}
+:::
+
+## Which model do you choose? {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+New models keep emerging, but...
+
+![](img/neuroethology_workflow_pose_models.png){width="100%" style="margin-top: 20px;"}
+:::
+
+::: {.column width="50%" .fragment}
+Which one works best for your data?
+
+![](img/pose_estimation_choices_notitle.png){width="100%" style="margin-top: 20px;"}
+:::
+::::
+
+## Comparing models {.smaller}
+
+<!-- Figures from the poseinterface deck, with their built-in headings cropped off (text below is editable) -->
+:::: {.columns}
+::: {.column width="50%"}
+Comparing models is (very) hard!
+
+![](img/pose_benchmark_freely-moving_notitle.png){width="100%" style="margin-top: 20px;"}
+:::
+
+::: {.column width="50%" .fragment}
+And conclusions may not generalise.
+
+![](img/pose_benchmark_head-fixed_notitle.png){width="100%" style="margin-top: 20px;"}
+:::
+::::
+
+## What about emerging methods? {.smaller}
+
+Should we adopt point trackers like [TAPIR](https://deepmind-tapir.github.io/) or [CoTracker3](https://cotracker3.github.io/)?
+
+::: {layout="[[50,50]]"}
+![Video from [TAPIR](https://deepmind-tapir.github.io/)](img/TAPIR-demo.mp4){controls="true"}
+
+![](img/point_tracking_benchmark.png){.fragment}
+:::
+
+::: footer
+[@tapir_2023; @cotracker3_2024]
+:::
+
+## Our solution: poseinterface {.smaller}
+
+<!-- Each goal sits above its half of the poseinterface overview figure (docs/_static/poseinterface_overview.png) -->
+:::: {.columns}
+::: {.column width="42%"}
+{{< fa database >}} **PoseMark**, a benchmark corpus with annotated videos.
+
+![](img/poseinterface_overview_data.png){height=380}
+:::
+
+::: {.column width="58%"}
+::: {.fragment}
+{{< fa brands python >}} `poseinterface`, a general-purpose framework for running and evaluating models on PoseMark.
+
+![](img/poseinterface_overview_models.png){height=380}
+:::
+:::
+::::
+
+::: {.fragment .absolute bottom=30 right=0 width="58%"}
+{{< fa brain >}} Provide **baseline models** trained on PoseMark.
+:::
+
+::: footer
+Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://poseinterface.neuroinformatics.dev/about.html)
+:::
+
 ## Animals in Motion {.smaller}
 
 Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/).
