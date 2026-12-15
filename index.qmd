@@ -91,6 +91,10 @@ Not just neuroscience
 :::
 :::
 
+::: {.fragment .absolute top=570 left=0 right=0 style="text-align: center;"}
+**14,000+** citations across 13 markerless animal tracking tools (OpenAlex, Dec 2026)
+:::
+
 
 ## Modern computational ethology {.smaller}
 
