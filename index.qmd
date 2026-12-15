@@ -431,13 +431,27 @@ save_dataset(ds, "my_data_processed.nc")
 :::
 
 
-## `movement` GUI
+## `movement` GUI: exploring
 
 {{< video "img/gui_tracks_demo.mp4" aspect-ratio="16x9" >}}
 
 ::: footer
 [Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data) from *Ann Duan's Lab*.
 :::
+
+## `movement` GUI: editing
+
+Showcase an editing workflow.
+
+Credit Anna and GSoC.
+
+Say what's planned and link to the blog.
+
+## `movement` GUI: defining ROIs
+
+Show a video of drawing ROIs.
+
+Mention what you can compute with them later.
 
 ## Keeping it light {.smaller}
 
