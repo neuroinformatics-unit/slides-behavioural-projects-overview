@@ -71,19 +71,40 @@ We can quantify *movements* through various tools:
 :::::::
 
 
-## Animal behaviour 🤝 computer vision {.smaller}
+## Computer vision 🤝 animal behaviour {.smaller}
 
+::: {.r-stack}
+![](img/neuroethology_workflow_1_video.png){height=550}
 
-![](img/gap_after_tracking_A.png){height="250"}
-  
+![](img/neuroethology_workflow_2_computer_vision.png){height=550}
+:::
+
+::: {.absolute top=480 left=80 width=480 style="text-align: center;"}
+Not just poses
+:::
+
 ::: {.fragment}
-![](img/fields_converge_on_tracking.png){.absolute top=100 right=20  height="400"}
+![](img/fields_converge_on_tracking.png){.absolute top=110 right=0 height="360"}
+
+::: {.absolute top=480 right=0 width=380 style="text-align: center;"}
+Not just neuroscience
+:::
 :::
 
 
 ## Modern computational ethology {.smaller}
 
-![](img/neuroethology_workflow.png){height=550}
+::: {.r-stack}
+![](img/neuroethology_workflow_1_video.png){height=550}
+
+![](img/neuroethology_workflow_2_computer_vision.png){height=550}
+
+![](img/neuroethology_workflow_3_motion_quantification.png){.fragment height=550}
+
+![](img/neuroethology_workflow_4_behaviour_segmentation.png){.fragment height=550}
+
+![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
+:::
 
 
 ## Who are we?
