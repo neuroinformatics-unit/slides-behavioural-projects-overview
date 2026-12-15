@@ -216,49 +216,99 @@ reliably mixed and matched to different needs.
 
 ## `movement` overview {.smaller}
 
-![](img/movement_overview.png){height=550}
+![](img/movement_overview.png){height=500}
 
 
 ::: footer
 [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev/)
 :::
 
-## movement input/output
+## From any format to a tidy dataset {.smaller}
 
-::: {.r-stack}
-::: {.fragment fragment-index=1}
-![](img/movement_io_A.png){fig-align="center" width="1000px"}
-:::
-::: {.fragment fragment-index=2}
-![](img/movement_io_B.png){fig-align="center" width="1000px"}
-:::
-::: {.fragment fragment-index=3}
-![](img/movement_io_C.png){fig-align="center" width="1000px"}
-:::
-:::
+![](img/movement_poses_io.png){width=1000 fig-align="center"}
+
 
 ::: aside
 See [movement.neuroinformatics.dev/latest/user_guide/input_output.html](https://movement.neuroinformatics.dev/latest/user_guide/input_output.html)
 :::
 
+## A `movement` dataset {.smaller}
 
-## Standardised data representation {.smaller}
+```{python}
+#| echo: false
+#| output: false
+import html
 
-::: {layout="[[33, 33, 33]]"}
-::: {.fragment fragment-index=1}
-![](img/poses_dataset_icon.png)
+import xarray as xr
+from IPython.display import HTML
+from movement import sample_data
+from movement.io import load_dataset
+
+# In the HTML repr, expand only the data variables
+xr.set_options(
+    display_expand_attrs=False,
+    display_expand_coords=False,
+    display_expand_indexes=False,
+    display_expand_data_vars=True,
+)
+
+file_path = sample_data.fetch_dataset_paths(
+    "SLEAP_two-mice_octagon.analysis.h5"
+)["poses"]
+
+
+def show_repr(obj, height=430):
+    """Show xarray's interactive HTML repr in an iframe, so reveal.js styles can't reach it."""
+    page = (
+        '<link href="https://fonts.googleapis.com/css2?family=Barlow&display=swap" rel="stylesheet">'
+        '<body style="font-family: Barlow, sans-serif; margin: 0;">'
+        + obj._repr_html_()
+        + "</body>"
+    )
+    return HTML(
+        f'<iframe srcdoc="{html.escape(page)}" '
+        f'style="width: 100%; height: {height}px; border: none;"></iframe>'
+    )
+```
+
+```{python}
+#| echo: true
+#| output: false
+#| code-line-numbers: false
+ds = load_dataset(file_path, source_software="SLEAP", fps=50)
+```
+
+::: {.fragment}
+```{python}
+#| echo: false
+show_repr(ds, height=240)
+```
 :::
-::: {.fragment fragment-index=2}
-![](img/bboxes_dataset_icon.png)
+
+::: {.fragment}
+```{python}
+#| echo: true
+#| output: false
+#| code-line-numbers: false
+centroid = ds.position.sel(individual="1").mean(dim="keypoint")
+```
 :::
-::: {.fragment fragment-index=3}
-![](img/masks_dataset_icon.png)
-:::
+
+::: {.fragment}
+```{python}
+#| echo: false
+show_repr(centroid, height=110)
+```
 :::
 
 ::: aside
-See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
+See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
 :::
+
+::: footer
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Octagon__ from *Mehul Rastogi in Ann Duan's Lab*.
+:::
+
 
 ## `movement` example applications {.smaller}
 
@@ -422,6 +472,25 @@ Integration with tools for neurophysiological data analysis
 :::
 
 ::::
+
+
+## Standardised data representation {.smaller}
+
+::: {layout="[[33, 33, 33]]"}
+::: {.fragment fragment-index=1}
+![](img/poses_dataset_icon.png)
+:::
+::: {.fragment fragment-index=2}
+![](img/bboxes_dataset_icon.png)
+:::
+::: {.fragment fragment-index=3}
+![](img/masks_dataset_icon.png)
+:::
+:::
+
+::: aside
+See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
+:::
 
 ## Modern computational ethology {.smaller}
 
