@@ -96,6 +96,36 @@ Not just neuroscience
 :::
 
 
+## Where do we come in? {.smaller}
+
+RSEs working with behaviour at the [Neuroinformatics Unit](https://neuroinformatics.dev) (NIU).
+
+::: {layout-nrow=1}
+![Niko Sirmpilatze](img/niko_sirmpilatze.jpeg){height=150}
+
+![Sofía Miñano](img/sofia_minano.png){height=150}
+
+![Chang Huan Lo](img/chang_huan_lo.png){height=150}
+:::
+
+:::: {.columns}
+
+::: {.column width="50%" .fragment}
+#### Our goal
+
+Help researchers get the most out of animal tracking tools and
+extract reproducible, interpretable measures of behaviour.
+:::
+
+::: {.column width="50%" .fragment}
+#### Our starting point
+
+Mapping how labs track and analyse behaviour across the field and at SWC.
+:::
+
+::::
+
+
 ## Modern computational ethology {.smaller}
 
 ::: {.r-stack}
@@ -110,18 +140,6 @@ Not just neuroscience
 ![](img/neuroethology_workflow_5_neural_data.png){.fragment height=550}
 :::
 
-
-## Who are we?
-
-::: {layout-nrow=1}
-
-![Niko Sirmpilatze](img/niko_sirmpilatze.jpeg)
-
-![Sofía Miñano](img/sofia_minano.png)
-
-![Chang Huan Lo](img/chang_huan_lo.png)
-
-:::
 
 ## Behavioural experiments at SWC
 
@@ -176,7 +194,7 @@ plt.show()
 *Sofía Miñano*, working with the Margrie & Branco labs.
 :::
 
-## Our approach
+## Our strategy
 
 ::: {.callout-note}
 ## A single standardised workflow won't do
@@ -186,7 +204,6 @@ reliably mixed and matched to different needs.
 :::
 
 ::: {.fragment}
-- What are common workflows and tasks?
 - Which needs are well-served?
   - **Support and teach existing tools.**
 - Which needs are not covered?
@@ -203,20 +220,6 @@ reliably mixed and matched to different needs.
 - Lack of standardised data formats and tools
 - Lots of fragile 'in-house' scripts
 - Piles of un-analysed data
-:::
-
-
-## What about other CV tasks? {.smaller}
-
-Computer vision (CV) tasks other than pose estimation are less accessible.
-
-![](img/ethology_overview.png)
-
-- Mix-and-match computer vision tools for animal behaviour analysis.
-- Still under early development (talk to *Sofía*!)
-
-::: footer
-[ethology.neuroinformatics.dev](https://ethology.neuroinformatics.dev/)
 :::
 
 
@@ -525,11 +528,6 @@ Determine & share best practices for video compression.
 
 - {{< fa globe >}} https://movement.neuroinformatics.dev/
 - {{< fa brands github >}} https://github.com/neuroinformatics-unit/movement
-
-#### {{< fa brands python >}}  `ethology`
-
-- {{< fa globe >}} https://ethology.neuroinformatics.dev/
-- {{< fa brands github >}} https://github.com/neuroinformatics-unit/ethology
 
 #### {{< fa book-open >}} `animals-in-motion`
 
