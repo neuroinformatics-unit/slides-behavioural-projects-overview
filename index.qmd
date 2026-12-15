@@ -306,7 +306,47 @@ See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html]
 :::
 
 ::: footer
-[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Octagon__ from *Mehul Rastogi in Ann Duan's Lab*.
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Octagon__ from *Mehul Rastogi*.
+:::
+
+
+## Quick plots {.smaller}
+
+<!-- From the movement showcase video (movement-figures, cache/clean_viz): EPM mouse, 20 s trajectory, then whole-session occupancy -->
+::: {.r-stack}
+![](img/movement_epm_trajectory.png){height=500}
+
+![](img/movement_epm_occupancy.png){.fragment height=500}
+:::
+
+::: footer
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Elevated Plus Maze__ from *Loukia Katsouri*.
+:::
+
+## Cleaning tracks {.smaller}
+
+<!-- From the movement showcase video (movement-figures, cache/clean_viz), cropped to the plot: EPM mouse, tail tip, 240-260 s -->
+::: {.columns}
+::: {.column width="60%"}
+::: {.r-stack}
+![](img/movement_epm_cleaning_axes.png)
+
+![](img/movement_epm_cleaning_raw.png)
+
+![](img/movement_epm_cleaning_cleaned.png){.fragment fragment-index=1}
+:::
+:::
+
+::: {.column width="40%" .fragment fragment-index=1}
+<!-- The steps behind the cleaned trace (movement-figures, clean_viz_data.py::clean_epm) -->
+1. Drop points with low confidence
+2. Smooth with a rolling median
+3. Fill short gaps by linear interpolation
+:::
+:::
+
+::: footer
+[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Elevated Plus Maze__ from *Loukia Katsouri*.
 :::
 
 
