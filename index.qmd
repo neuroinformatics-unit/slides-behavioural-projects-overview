@@ -424,7 +424,10 @@ save_dataset(ds, "my_data_processed.nc")
 
 ##
 
-<iframe src="https://movement.neuroinformatics.dev/latest/examples/index.html" title="movement examples" style="max-height: 110%; max-width: 125%; width: 125%; height: 110%; transform: scale(0.8); transform-origin: top left;"></iframe>
+<!-- Slide-sized box clips the iframe's unscaled layout box; scale(0.8) x 125% = 100% -->
+::: {.absolute top=0 left=0 width=1050 height=700 style="overflow: hidden;"}
+<iframe src="https://movement.neuroinformatics.dev/latest/examples/index.html" title="movement examples" style="width: 125%; height: 125%; max-width: none; max-height: none; border: none; transform: scale(0.8); transform-origin: top left;"></iframe>
+:::
 
 ::: footer
 [movement.neuroinformatics.dev/latest/examples](https://movement.neuroinformatics.dev/latest/examples/index.html)
@@ -566,7 +569,27 @@ Mention what you can compute with them later.
 
 ![](img/movement_supporters.png){.absolute bottom=40 left=0 right=0 style="margin: 0 auto; width: 85%;"}
 
+## Animals in Motion {.smaller}
 
+Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/).
+
+![](img/handbook-scope.png){height=400 fig-align="center"}
+
+::: {.callout-tip appearance="simple" .fragment}
+Part of [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
+Aug 9-20 2027, at SWC. **Applications are open**!
+:::
+
+##
+
+<!-- Slide-sized box clips the iframe's unscaled layout box; scale(0.8) x 125% = 100% -->
+::: {.absolute top=0 left=0 width=1050 height=700 style="overflow: hidden;"}
+<iframe src="https://animals-in-motion.neuroinformatics.dev/latest/" title="Animals in Motion Handbook" style="width: 125%; height: 125%; max-width: none; max-height: none; border: none; transform: scale(0.8); transform-origin: top left;"></iframe>
+:::
+
+::: footer
+[animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/latest/)
+:::
 
 ## Links {.smaller}
 
