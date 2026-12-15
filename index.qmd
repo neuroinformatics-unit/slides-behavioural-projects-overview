@@ -22,9 +22,10 @@ Defining behaviour is tricky, but many have tried.
 ::: {.fragment}
 We can quantify *movements* through various tools:
 
-- 🎥 **Video cameras**
-- 📱 Inertial measurement units (IMUs)
-- 🛰️ GPS-based biologgers
+- {{< fa video >}} **Video cameras**
+- {{< fa person-running >}} Treadmills, trackballs & running wheels
+- {{< fa microchip >}} Inertial measurement units (IMUs)
+- {{< fa satellite >}} GPS-based biologgers
 :::
 
 
