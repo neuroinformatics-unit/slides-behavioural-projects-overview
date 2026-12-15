@@ -451,68 +451,67 @@ Say what's planned and link to the blog.
 
 Show a video of drawing ROIs.
 
+Mention collaboration with Sepi's lab and ARC.
+
 Mention what you can compute with them later.
 
-## Keeping it light {.smaller}
-
-::: {.r-stack}
-![](img/gap_after_tracking_movement.png){width="1000px"}
-:::
-
-::: {.fragment fragment-index=1}
-- {{< fa brands python >}} Package available on PyPI and conda-forge
-- {{< fa brands windows >}} | {{< fa brands apple >}} | {{< fa brands linux >}} Works across OSes 
-- {{< fa laptop >}} No dedicated GPU required
-:::
-
-::: aside
-See installation guide: [movement.neuroinformatics.dev/latest/user_guide/installation.html](https://movement.neuroinformatics.dev/latest/user_guide/installation.html)
-:::
-
-## `movement` Community {.smaller}
-
-::: aside
-{{< fa download >}} >110k downloads (PyPI + conda-forge)
-
-{{< fa brands github >}} >60 code contributors
-
-{{< fa message >}} Public forum with >400 members
-:::
-
-## Long-term vision {.smaller}
+## Built on scientific Python {.smaller}
 
 `movement` as the *scikit-image* for animal motion data.
 
-![](img/Scientific-Python-Ecosystem_movement.png){height="420px"}
+![](img/Scientific-Python-Ecosystem_movement.png){height="400px" fig-align="center"}
+
+
+::: {layout-ncol=3 style="text-align: center;"}
+::: {}
+{{< fa brands python >}} pip & conda install
+:::
+
+::: {}
+{{< fa brands windows >}} {{< fa brands apple >}} {{< fa brands linux >}} Runs on any OS
+:::
+
+::: {}
+{{< fa laptop >}} No GPU needed
+:::
+:::
+
+## `movement` community {.smaller}
+
+::: {layout-ncol=3 style="text-align: center;"}
+::: {}
+[{{< fa download >}} >110k]{style="font-size: 1em; font-weight: bold;"} downloads
+:::
+
+::: {}
+[{{< fa brands github >}} >60]{style="font-size: 1em; font-weight: bold;"} contributors
+:::
+
+::: {}
+[{{< fa message >}} >400]{style="font-size: 1em; font-weight: bold;"} forum members
+:::
+:::
+
+::: {style="font-size: 0.6em; color: #888; line-height: 1.6;"}
+**Team:** Niko Sirmpilatze, Chang Huan Lo, Sofía Miñano, Anna Teruel, Adam Tyson
+
+**Contributors:** akseli-ilmanen, Alivia Hossain, Angela Albi, angkul, Aniket, animeshsasan, Ann Duan, Athena Akrami, bhanushali parth hitesh, Brandon Peri, carlocastoldi, CeliaLrt, Chandan P, Dammy Onih, Dhruv, Dhruv yadav, Dimokratis Karamanlis, DPWebster, Eduardo Augusto Almeida lira, Eric Denovellis, Haris shakeel, Harry Carey, Harsh Bhanushali, Harshdip Saha, HMorley, Igor Tatarnikov, Ishaan Shaikh, ishan372or, Iván V, Kasra-Shirvanian, Kunal Dadlani, L_Sowmya, Laura Porta, Lauraschwarz, Loukia Katsouri, Luigi Petrucco, Luiz Tauffer, Mahima Sahu, maxstaras, Mehul Rastogi, Mikkel Roald-Arbøl, Mohamed Reda, ParthChatupale, Pratham P, REYYI SHREYAS, Sahil Kumar Singh, Sajal Kumar Jana, Sanjana soni, Sanna Eriksson Titus, Sarthak Shreshtha, sepidak, shailajaakella, shigrafs, Shreecharana N, Sparsh, Stella Prins, Tushar Das, Tushar-Verma, Varun Singh, Vedant Vakharia, vybhav72954, Will Graham, Yaroslav Halchenko, yvonne0006, Zap777
+:::
+
+
 
 ::: {.fragment}
+::: {.callout-tip appearance="simple"}
+## Join the `movement`
 
-::: {.callout-tip appearance="simple"} 
-If you prefer the R ecosystem, check out the [animovement](https://animovement.github.io/animovement/) toolbox
-by [Mikkel Roald-Arbøl](https://roald-arboel.com).
-:::
-
-:::
-
-
-
-## Standardised data representation {.smaller}
-
-::: {layout="[[33, 33, 33]]"}
-::: {.fragment fragment-index=1}
-![](img/poses_dataset_icon.png)
-:::
-::: {.fragment fragment-index=2}
-![](img/bboxes_dataset_icon.png)
-:::
-::: {.fragment fragment-index=3}
-![](img/masks_dataset_icon.png)
+- {{< fa globe >}} Website: [movement.neuroinformatics.dev](https://movement.neuroinformatics.dev)
+- {{< fa comments >}} Discussion forum: [neuroinformatics.zulipchat.com](https://neuroinformatics.zulipchat.com/#narrow/stream/406001-Movement)
+- {{< fa brands github >}} GitHub: [neuroinformatics-unit/movement](https://github.com/neuroinformatics-unit/movement)
 :::
 :::
 
-::: aside
-See [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html](https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html)
-:::
+![](img/movement_supporters.png){.absolute bottom=40 left=0 right=0 style="margin: 0 auto; width: 85%;"}
+
 
 ## Modern computational ethology {.smaller}
 
