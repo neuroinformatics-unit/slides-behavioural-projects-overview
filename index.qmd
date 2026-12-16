@@ -145,7 +145,7 @@ frame_dict = {
 ```
 
 ```{python}
-# | code-fold: true
+#| code-fold: true
 
 # Make a figure with 2 rows and 3 columns
 fig, ax = plt.subplots(2, 3, figsize=(12, 5.5))
@@ -214,7 +214,7 @@ reliably mixed and matched to different needs.
 
 # movement
 
-a Pyhon toolbox for analysing animal motion tracks.
+a Python toolbox for analysing animal motion tracks.
 
 
 ## `movement` overview {.smaller}
@@ -451,7 +451,7 @@ Load regions into {{< fa brands python >}} `movement` to compute:
 ::::
 
 ::: aside
-Developed in collaboration with [Keshavarzi's Lab](https://www.keshavarzilab.com)
+Developed in collaboration with the [Keshavarzi Lab](https://www.keshavarzilab.com)
 and [UCL's Advanced Research Computing](https://www.ucl.ac.uk/research-innovation/case-studies/2025/may/movement-python-package-simplifies-analysis-animals-motion)
 (*Stella Prins* and *Will Graham*).
 :::
@@ -465,7 +465,7 @@ See also: https://movement.neuroinformatics.dev/latest/api/movement.roi.html
 :::: {.columns}
 
 ::: {.column width="65%"}
-![[Sample data:](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data) **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
+![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
 :::
 
 ::: {.column width="35%" .fragment}
@@ -703,7 +703,7 @@ Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://pos
 **What we're looking for**
 
 - {{< fa video >}} Single mouse, freely moving.
-- {{< fa tags >}} Already lablelled frames and a trained pose estimation model.
+- {{< fa tags >}} Already labelled frames and a trained pose estimation model.
 - {{< fa lock-open >}} Happy for the data to become public (with attribution).
 
 ::: {.fragment}
@@ -753,7 +753,7 @@ Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](ht
 
 ::: {.callout-tip appearance="minimal" .fragment}
 Part of [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
-Aug 9-20 2027, at SWC. **Applications are open**!
+9–20 Aug 2027, at SWC. **Applications are open**!
 :::
 
 ##
