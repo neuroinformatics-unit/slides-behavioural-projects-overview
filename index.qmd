@@ -704,14 +704,14 @@ Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://pos
 :::
 
 ::: {.column width="45%" .fragment}
-**What we're looking for**
+#### What we're looking for
 
 - {{< fa video >}} Single mouse, freely moving.
 - {{< fa tags >}} Already labelled frames and a trained pose estimation model.
 - {{< fa lock-open >}} Happy for the data to become public (with attribution).
 
 ::: {.fragment}
-**What's in it for you**
+#### What's in it for you
 
 - {{< fa flask >}} Easier to run experiments on your data.
 - {{< fa arrow-trend-up >}} Better models optimised for your setup.
@@ -773,7 +773,7 @@ Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](ht
 - Apply via [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
 :::
 
-![Rough schedule](img/OSSS_2027_schedule_rough.png){fig-align="center" width="100%"}
+![](img/OSSS_2027_schedule_rough.png){fig-align="center" width="100%"}
 
 ## Get involved {.smaller}
 
@@ -808,6 +808,20 @@ Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](ht
 {{< fa brands github >}} [neuroinformatics-unit/course-animals-in-motion](https://github.com/neuroinformatics-unit/course-animals-in-motion)<br>
 {{< fa hand-point-right >}} Spread the word and apply for the 2027 edition.
 :::
+:::
+
+## Acknowledgements {.smaller}
+
+[Neuroinformatics Unit (NIU)](https://neuroinformatics.dev)\
+Sofía Miñano, Chang Huan Lo, Alessandro Felder, Adam Tyson
+
+::: {.fragment style="margin-top: 30px;"}
+**Discussion partners (SWC & GCNU)**\
+Sepi Keshavarzi, Loukia Katsouri, Mehul Rastogi, Anna Sadnicka, Laura Schwarz
+:::
+
+::: {.fragment style="margin-top: 30px;"}
+![](img/acknowledgements_logos.png){height=280 fig-align="center"}
 :::
 
 ## References {.smaller}
