@@ -429,9 +429,30 @@ save_dataset(ds, "my_data_processed.nc")
 :::
 
 
-## `movement` GUI: exploring
+## `movement` GUI: exploring tracks {.smaller}
 
 ![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Two bees__ from *Pereira et al., Nature Methods, 2022*.](img/movement_napari_bees_workflow_2026-10-29.mp4){controls="true" height=500}
+
+
+## `movement` GUI: fixing tracking errors {.smaller}
+
+:::: {.columns}
+
+::: {.column width="65%"}
+![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
+:::
+
+::: {.column width="35%" .fragment}
+![Anna Teruel-Sanchis](img/anna_teruel.jpg){width="60%"}
+
+![](img/GSoC_logo.svg){width="100%"}
+:::
+
+::::
+
+::: aside
+Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroinformatics.dev/blog/gsoc_2026_movement_edit_widget.html)
+:::
 
 ## `movement` GUI: regions of interest {.smaller}
 
@@ -458,26 +479,6 @@ and [UCL's Advanced Research Computing](https://www.ucl.ac.uk/research-innovatio
 
 ::: footer
 See also: https://movement.neuroinformatics.dev/latest/api/movement.roi.html
-:::
-
-## `movement` GUI: fixing tracking errors {.smaller}
-
-:::: {.columns}
-
-::: {.column width="65%"}
-![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
-:::
-
-::: {.column width="35%" .fragment}
-![Anna Teruel-Sanchis](img/anna_teruel.jpg){width="60%"}
-
-![](img/GSoC_logo.svg){width="100%"}
-:::
-
-::::
-
-::: aside
-Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroinformatics.dev/blog/gsoc_2026_movement_edit_widget.html)
 :::
 
 
