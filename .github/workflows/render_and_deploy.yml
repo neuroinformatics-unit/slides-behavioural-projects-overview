@@ -51,6 +51,7 @@ jobs:
           mkdir build
           mv index.html build/
           mv index_files build/
+          cp custom.css build/
           touch build/.nojekyll
           cp -r img build/
 
