@@ -100,15 +100,15 @@ Not just neuroscience
 RSEs working with behaviour at the [Neuroinformatics Unit](https://neuroinformatics.dev) (NIU).
 
 ::: {layout-nrow=1}
-![Niko Sirmpilatze](img/niko_sirmpilatze.jpeg){height=150}
+![Niko Sirmpilatze](img/niko_sirmpilatze.jpeg){height=200}
 
-![Sofía Miñano](img/sofia_minano.png){height=150}
+![Sofía Miñano](img/sofia_minano.png){height=200}
 
-![Chang Huan Lo](img/chang_huan_lo.png){height=150}
+![Chang Huan Lo](img/chang_huan_lo.png){height=200}
 :::
 
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" .fragment}
 ## Our goal
 
 Help researchers (at SWC and beyond) get the most out of animal tracking tools
@@ -429,12 +429,15 @@ save_dataset(ds, "my_data_processed.nc")
 :::
 
 
-## `movement` GUI: exploring tracks {.smaller}
+## `movement` GUI {.smaller}
 
 ![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Two bees__ from *Pereira et al., Nature Methods, 2022*.](img/movement_napari_bees_workflow_2026-10-29.mp4){controls="true" height=500}
 
+::: footer
+See also: https://movement.neuroinformatics.dev/latest/user_guide/gui.html
+:::
 
-## `movement` GUI: fixing tracking errors {.smaller}
+## Manually fixing tracking errors {.smaller}
 
 :::: {.columns}
 
@@ -442,7 +445,7 @@ save_dataset(ds, "my_data_processed.nc")
 ![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
 :::
 
-::: {.column width="35%" .fragment}
+::: {.column width="35%"}
 ![Anna Teruel-Sanchis](img/anna_teruel.jpg){width="60%"}
 
 ![](img/GSoC_logo.svg){width="100%"}
@@ -454,7 +457,7 @@ save_dataset(ds, "my_data_processed.nc")
 Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroinformatics.dev/blog/gsoc_2026_movement_edit_widget.html)
 :::
 
-## `movement` GUI: regions of interest {.smaller}
+## Regions of interest {.smaller}
 
 :::: {.columns}
 
@@ -752,14 +755,9 @@ Hands-on course and online handbook: [animals-in-motion.neuroinformatics.dev](ht
 
 ![](img/handbook-scope.png){height=400 fig-align="center"}
 
-::: {.callout-tip appearance="minimal" .fragment}
-Part of [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
-9–20 Aug 2027, at SWC. **Applications are open**!
-:::
-
 ##
 
-<!-- Slide-sized box clips the iframe's unscaled layout box; scale(0.8) x 125% = 100% -->
+
 ::: {.absolute top=0 left=0 width=1050 height=700 style="overflow: hidden;"}
 <iframe src="https://animals-in-motion.neuroinformatics.dev/latest/" title="Animals in Motion Handbook" style="width: 125%; height: 125%; max-width: none; max-height: none; border: none; transform: scale(0.8); transform-origin: top left;"></iframe>
 :::
@@ -768,10 +766,17 @@ Part of [neuroinformatics.dev/open-software-summer-school/](https://neuroinforma
 [animals-in-motion.neuroinformatics.dev](https://animals-in-motion.neuroinformatics.dev/latest/)
 :::
 
+## Open Software Summer School v3 {.smaller}
+
+::: {.callout-tip appearance="minimal"}
+- 9–20 Aug 2027, at SWC
+- Apply via [neuroinformatics.dev/open-software-summer-school/](https://neuroinformatics.dev/open-software-summer-school/index.html)
+:::
+
+![Rough schedule](img/OSSS_2027_schedule_rough.png){fig-align="center" width="100%"}
+
 ## Get involved {.smaller}
 
-<!-- One row per project (styled by .link-row in custom.css), appearing one by one.
-     poseinterface has no logo, so it uses its benchmark figure. -->
 ::: {.link-row .fragment}
 ![](img/movement_logo.png){style="height: 110px; width: auto;"}
 
