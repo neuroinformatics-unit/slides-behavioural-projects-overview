@@ -121,9 +121,13 @@ and extract reproducible, interpretable measures of behaviour.
 ```{python}
 #| code-fold: true
 
+from matplotlib import font_manager
 from matplotlib import pyplot as plt
 from movement import sample_data
 
+# Use the bundled Barlow, so figures match the slides' font on any machine
+font_manager.fontManager.addfont("fonts/Barlow-Regular.ttf")
+plt.rcParams["font.family"] = "Barlow"
 
 fname_dict = {
   "Pupil tracking (Margrie Lab)": "DLC_rotating-mouse_eye-tracking_stim-black.predictions.h5",
