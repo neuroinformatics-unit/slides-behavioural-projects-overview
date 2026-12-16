@@ -214,6 +214,11 @@ reliably mixed and matched to different needs.
 - Piles of un-analysed data
 :::
 
+# movement
+
+a Pyhon toolbox for analysing animal motion tracks.
+
+
 ## `movement` overview {.smaller}
 
 ![](img/movement_overview.png){height=500}
@@ -393,13 +398,10 @@ from movement.kinematics import compute_speed
 ```{python}
 #| echo: true
 #| output: false
-#| code-line-numbers: "1|3|5|7"
+#| code-line-numbers: "1|2|3|4"
 ds = load_dataset(file_path, source_software="SLEAP", fps=50)
-
 ds = ds.sel(individual="1", keypoint=["Nose", "BodyUpper", "TailBase"])
-
 ds["position_smooth"] = rolling_filter(ds["position"], window=5, statistic="median")
-
 ds["speed"] = compute_speed(ds["position_smooth"])
 ```
 :::
@@ -436,27 +438,55 @@ save_dataset(ds, "my_data_processed.nc")
 
 ## `movement` GUI: exploring
 
-{{< video "img/gui_tracks_demo.mp4" aspect-ratio="16x9" >}}
+![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Two bees__ from *Pereira et al., Nature Methods, 2022*.](img/movement_napari_bees_workflow_2026-10-29.mp4){controls="true" height=500}
 
-::: footer
-[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data) from *Ann Duan's Lab*.
+## `movement` GUI: regions of interest {.smaller}
+
+:::: {.columns}
+
+::: {.column width="65%"}
+![[Sample data](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data): __Elevated Plus Maze__ from *Loukia Katsouri*.](img/Demo_EPM-rois_2026-04-01_2x.mp4){controls="true"}
 :::
 
-## `movement` GUI: editing
+::: {.column width="35%" .fragment}
+Load regions into {{< fa brands python >}} `movement` to compute:
 
-Showcase an editing workflow.
+- [Region occupancy](https://movement.neuroinformatics.dev/latest/api/movement.roi.compute_region_occupancy.html)
+- [Distances and angles relative to regions](https://movement.neuroinformatics.dev/latest/examples/boundary_angles.html)
+:::
 
-Credit Anna and GSoC.
+::::
 
-Say what's planned and link to the blog.
+::: aside
+Developed in collaboration with [Keshavarzi's Lab](https://www.keshavarzilab.com)
+and [UCL's Advanced Research Computing](https://www.ucl.ac.uk/research-innovation/case-studies/2025/may/movement-python-package-simplifies-analysis-animals-motion)
+(*Stella Prins* and *Will Graham*).
+:::
 
-## `movement` GUI: defining ROIs
+::: footer
+See also: https://movement.neuroinformatics.dev/latest/api/movement.roi.html
+:::
 
-Show a video of drawing ROIs.
+## `movement` GUI: fixing tracking errors {.smaller}
 
-Mention collaboration with Sepi's lab and ARC.
+:::: {.columns}
 
-Mention what you can compute with them later.
+::: {.column width="65%"}
+![[Sample data:](https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data) **Octagon** from *Mehul Rastogi*.](img/napari_move_keypoints.mp4){controls="true"}
+:::
+
+::: {.column width="35%" .fragment}
+![Anna Teruel-Sanchis](img/anna_teruel.jpg){width="60%"}
+
+![](img/GSoC_logo.svg){width="100%"}
+:::
+
+::::
+
+::: aside
+Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroinformatics.dev/blog/gsoc_2026_movement_edit_widget.html)
+:::
+
 
 ## The broader picture {.smaller}
 
@@ -556,7 +586,6 @@ Mention what you can compute with them later.
 :::
 
 
-
 ::: {.fragment}
 ::: {.callout-tip appearance="minimal"}
 ## Join the `movement`
@@ -568,6 +597,10 @@ Mention what you can compute with them later.
 :::
 
 ![](img/movement_supporters.png){.absolute bottom=40 left=0 right=0 style="margin: 0 auto; width: 85%;"}
+
+# poseinterface
+
+A general-purpose framework for running and comparing pose estimators and point trackers.
 
 ## Back to square 1 {.smaller}
 
@@ -601,13 +634,13 @@ It doesn't solve all problems:
 
 :::: {.columns}
 ::: {.column width="50%"}
-New models keep emerging, but...
+Many shiny new models.
 
 ![](img/neuroethology_workflow_pose_models.png){width="100%" style="margin-top: 20px;"}
 :::
 
 ::: {.column width="50%" .fragment}
-Which one works best for your data?
+Which one works for your data?
 
 ![](img/pose_estimation_choices_notitle.png){width="100%" style="margin-top: 20px;"}
 :::
@@ -697,7 +730,7 @@ Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://pos
 :::
 ::::
 
-## The `poseinterface` team {.smaller}
+## The poseinterface team {.smaller}
 
 [IBL-Core](https://iblcore.org)\
 Matt Whiteway
@@ -725,6 +758,8 @@ Sharmi Seshamani, Shailaja Akella, Hilda Azimi
 
 ![](img/aind_logo_dark.svg){height=55}
 :::
+
+# Teaching and outreach
 
 ## Animals in Motion {.smaller}
 
@@ -787,6 +822,6 @@ Aug 9-20 2027, at SWC. **Applications are open**!
 
 ## References {.smaller}
 
-::: {#refs}
+::: {#refs style="font-size: 0.8em;"}
 :::
 
