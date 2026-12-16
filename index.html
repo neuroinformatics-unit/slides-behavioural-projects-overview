@@ -1,30 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="index_files/libs/clipboard/clipboard.min.js"></script>
 <script src="index_files/libs/quarto-html/tabby.min.js"></script>
 <script src="index_files/libs/quarto-html/popper.min.js"></script>
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-a14e345711173c227b21482e2eb4cc70.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="index_files/libs/quarto-contrib/videojs/video.min.js"></script>
-<link href="index_files/libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+  <meta name="generator" content="quarto-1.11.9">
 
-  <meta name="author" content="Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo">
-  <title>Behavioural Projects Overview</title>
+  <meta name="author" content="Niko Sirmpilatze, Neuroinformatics Unit">
+  <meta name="dcterms.date" content="2026-12-16">
+  <title>Open-source tools for tracking and quantifying animal movement</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -32,8 +37,94 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-e34f33bc880eb6fe31c5ca8245a28ba2.css">
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #383a42;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #383a42; } /* Normal */
+    code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; } /* Alert */
+    code span.an { color: #50a14f; } /* Annotation */
+    code span.at { color: #a626a4; } /* Attribute */
+    code span.bn { color: #986801; } /* BaseN */
+    code span.bu { color: #a626a4; } /* BuiltIn */
+    code span.cf { color: #a626a4; } /* ControlFlow */
+    code span.ch { color: #50a14f; } /* Char */
+    code span.cn { color: #986801; } /* Constant */
+    code span.co { color: #a0a1a7; font-style: italic; } /* Comment */
+    code span.cv { color: #e45649; font-style: italic; } /* CommentVar */
+    code span.do { color: #e45649; } /* Documentation */
+    code span.dt { color: #a626a4; } /* DataType */
+    code span.dv { color: #986801; } /* DecVal */
+    code span.er { color: #f44747; text-decoration: underline; } /* Error */
+    code span.ex { color: #4078f2; font-weight: bold; } /* Extension */
+    code span.fl { color: #986801; } /* Float */
+    code span.fu { color: #4078f2; } /* Function */
+    code span.im { color: #50a14f; } /* Import */
+    code span.in { color: #c45b00; } /* Information */
+    code span.kw { color: #a626a4; } /* Keyword */
+    code span.op { color: #a626a4; } /* Operator */
+    code span.ot { color: #27ae60; } /* Other */
+    code span.pp { color: #a626a4; } /* Preprocessor */
+    code span.re { color: #2980b9; background-color: #153042; } /* RegionMarker */
+    code span.sc { color: #0184bc; } /* SpecialChar */
+    code span.ss { color: #da4453; } /* SpecialString */
+    code span.st { color: #50a14f; } /* String */
+    code span.va { color: #e45649; } /* Variable */
+    code span.vs { color: #da4453; } /* VerbatimString */
+    code span.wa { color: #da4453; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-35358da0282c6aed65cf780a2fa28820.css">
+  <link rel="stylesheet" href="custom.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -128,32 +219,131 @@
       margin-right: 0; 
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#000000" data-background-image="img/swc-building.jpg" data-background-opacity="0.6" data-background-position="center" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Behavioural Projects Overview</h1>
-  <p class="subtitle">SWC/GCNU Neuroinformatics Unit</p>
+<section id="title-slide" data-background-color="#ffffff" data-background-opacity="1.0" data-background-size="cover" data-background-video="img/title-slide-animation-bottom-light.mp4" data-background-video-loop="true" data-background-video-muted="true" class="quarto-title-block center">
+  <h1 class="title">Open-source tools for tracking and quantifying animal</h1>
+  <p class="subtitle">movement</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo 
+Niko Sirmpilatze, Neuroinformatics Unit
 </div>
 </div>
 </div>
 
+  <p class="date">2026-12-16</p>
 </section>
-<section id="rses-working-on-behaviour" class="slide level2">
-<h2>RSEs working on behaviour</h2>
+<section id="measuring-behaviour-as-movement" class="slide level2 smaller">
+<h2>Measuring behaviour as movement</h2>
+<p>Defining behaviour is tricky, but many have tried.</p>
+<blockquote>
+<p>The total movements made by the intact animal <span class="citation" data-cites="tinbergen_study_1951">(<a href="#/references" role="doc-biblioref" onclick="">Tinbergen 1951</a>)</span>.</p>
+</blockquote>
+<div class="fragment">
+<p>We can quantify <em>movements</em> through various tools:</p>
+<ul>
+<li><i class="fa-solid fa-video" aria-label="video"></i> <strong>Video cameras</strong></li>
+<li><i class="fa-solid fa-person-running" aria-label="person-running"></i> Treadmills, trackballs &amp; running wheels</li>
+<li><i class="fa-solid fa-microchip" aria-label="microchip"></i> Inertial measurement units (IMUs)</li>
+<li><i class="fa-solid fa-satellite" aria-label="satellite"></i> GPS-based biologgers</li>
+</ul>
+</div>
+</section>
+<section id="from-videos-to-motion" class="slide level2 smaller">
+<h2>From videos to motion</h2>
+<div class="quarto-layout-panel" data-layout="[[45, 55], [100]]">
+<div class="quarto-layout-row quarto-layout-valign-bottom">
+<div class="fragment quarto-layout-cell" data-fragment-index="1" style="flex-basis: 45.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/motion_capture.jpg" height="190"></p>
+<figcaption>By danceinthesky, openverse.org</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment quarto-layout-cell" data-fragment-index="1" style="flex-basis: 55.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/ants_colored.jpeg" height="190"></p>
+<figcaption><span class="citation" data-cites="ants_crispr_2017"><span>“<span>CRISPR</span> Ants Lose Ability to Smell”</span> (<a href="#/references" role="doc-biblioref" onclick="">2017</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row quarto-layout-valign-bottom">
+<div class="fragment quarto-layout-cell" data-fragment-index="2" style="flex-basis: 100.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/from_pixels_to_keypoints.png" style="width:75.0%"></p>
+<figcaption><span class="citation" data-cites="mathis_primer_2020">Mathis et al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="markerless-pose-estimation" class="slide level2 smaller">
+<h2>Markerless pose estimation</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="img/pose_tracking.png"></p>
+</div><div class="column" style="width:50%;">
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/MousereachGIF.gif"></p>
+<figcaption><a href="https://mlabofai.org/deeplabcut">DeepLabCut</a> <span class="citation" data-cites="mathis_deeplabcut_2018">(<a href="#/references" role="doc-biblioref" onclick="">Mathis et al. 2018</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/sleap_video.gif"></p>
+<figcaption><a href="https://sleap.ai/">sleap.ai</a> <span class="citation" data-cites="pereira_sleap_2022">(<a href="#/references" role="doc-biblioref" onclick="">Pereira et al. 2022</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="computer-vision-animal-behaviour" class="slide level2 smaller">
+<h2>Computer vision 🤝 animal behaviour</h2>
+<div class="r-stack">
+<p><img data-src="img/neuroethology_workflow_1_video.png" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_2_computer_vision.png" height="550"></p>
+</div>
+<div class="absolute" style="text-align: center;top: 480px; left: 80px; width: 480px; ">
+<p>Not just poses</p>
+</div>
+<div class="fragment">
+<p><img data-src="img/fields_converge_on_tracking.png" class="absolute" style="top: 110px; right: 0px; height: 360px; "></p>
+<div class="absolute" style="text-align: center;top: 480px; right: 0px; width: 380px; ">
+<p>Not just neuroscience</p>
+</div>
+</div>
+<div class="fragment absolute" style="text-align: center;top: 570px; left: 0px; right: 0px; ">
+<p><strong>14,000+</strong> citations across 13 markerless animal tracking tools (OpenAlex, Dec 2026)</p>
+</div>
+</section>
+<section id="where-do-we-come-in" class="slide level2 smaller">
+<h2>Where do we come in?</h2>
+<p>RSEs working with behaviour at the <a href="https://neuroinformatics.dev">Neuroinformatics Unit</a> (NIU).</p>
 <div class="quarto-layout-panel" data-layout-nrow="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/niko_sirmpilatze.png"></p>
+<p><img data-src="img/niko_sirmpilatze.jpeg" height="200"></p>
 <figcaption>Niko Sirmpilatze</figcaption>
 </figure>
 </div>
@@ -161,7 +351,7 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/sofia_minano.png"></p>
+<p><img data-src="img/sofia_minano.png" height="200"></p>
 <figcaption>Sofía Miñano</figcaption>
 </figure>
 </div>
@@ -169,9 +359,21 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/chang_huan_lo.png"></p>
+<p><img data-src="img/chang_huan_lo.png" height="200"></p>
 <figcaption>Chang Huan Lo</figcaption>
 </figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="callout callout-tip no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Our goal</strong></p>
+</div>
+<div class="callout-content">
+<p>Help researchers (at SWC and beyond) get the most out of animal tracking tools and extract reproducible, interpretable measures of behaviour.</p>
 </div>
 </div>
 </div>
@@ -179,11 +381,11 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 </section>
 <section id="behavioural-experiments-at-swc" class="slide level2">
 <h2>Behavioural experiments at SWC</h2>
-<div id="95972685" class="cell" data-execution_count="2">
+<div id="47eea1c2" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-revealjs/cell-3-output-1.png" width="1142" height="639"></p>
+<p><img data-src="index_files/figure-revealjs/cell-3-output-1.png" width="1059" height="518"></p>
 </figure>
 </div>
 </div>
@@ -196,14 +398,11 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 <p><em>Sofía Miñano</em>, working with the Margrie &amp; Branco labs.</p>
 </div>
 </section>
-<section id="our-approach" class="slide level2">
-<h2>Our approach</h2>
-<div class="callout callout-note callout-titled callout-style-default">
+<section id="our-strategy" class="slide level2">
+<h2>Our strategy</h2>
+<div class="callout callout-tip no-icon callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
 <p><strong>A single standardised workflow won’t do</strong></p>
 </div>
 <div class="callout-content">
@@ -213,7 +412,6 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 </div>
 <div class="fragment">
 <ul>
-<li>What are common workflows and tasks?</li>
 <li>Which needs are well-served?
 <ul>
 <li><strong>Support and teach existing tools.</strong></li>
@@ -225,211 +423,2901 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 </ul>
 </div>
 </section>
-<section id="common-workflows" class="slide level2">
-<h2>Common workflows</h2>
-<p><img data-src="img/neuroethology_workflow.png" height="500"></p>
-<div class="footer">
-<p>Modern computational neuroethology workflow</p>
+<section id="supporting-pose-estimation-at-swc" class="slide level2">
+<h2>Supporting pose estimation at SWC</h2>
+<div class="r-stack">
+<p><img data-src="img/neuroethology_workflow_pose_base.png" height="320"></p>
+<p><img data-src="img/neuroethology_workflow_pose_logos_dlc_sleap.png" class="fragment fade-out" data-fragment-index="1" height="320"></p>
+<p><img data-src="img/neuroethology_workflow_pose_logo_sleap.png" class="fragment" data-fragment-index="1" height="320"></p>
 </div>
-</section>
-<section id="markerless-pose-estimation" class="slide level2">
-<h2>Markerless pose estimation</h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<p><img data-src="img/pose_tracking.png"></p>
-</div><div class="column" style="width:40%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/MousereachGIF.gif"></p>
-<figcaption>deeplabcut.org</figcaption>
-</figure>
-</div>
-</div></div>
-<div class="fragment">
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Supporting &amp; teaching pose estimation tools at SWC</strong></p>
-</div>
-<div class="callout-content">
+<div class="fragment" data-fragment-index="1">
 <ul>
-<li>We have deployed <a href="https://www.mackenziemathislab.org/deeplabcut">DeepLabCut</a> &amp; <a href="https://sleap.ai/">SLEAP</a> as <a href="https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html">HPC modules</a>.</li>
+<li>We have deployed <a href="https://sleap.ai/">SLEAP</a> as an <a href="https://howto.neuroinformatics.dev/data_analysis/HPC-module-SLEAP.html">HPC module</a>.</li>
 <li>We provide regular <a href="https://animals-in-motion.neuroinformatics.dev/latest/03-sleap-tutorial.html">hands-on training on using SLEAP</a>.</li>
 </ul>
 </div>
-</div>
-</div>
-</div>
 </section>
-<section id="what-about-other-cv-tasks" class="slide level2 smaller">
-<h2>What about other CV tasks?</h2>
-<p>Computer vision (CV) tasks other than pose estimation are less accessible.</p>
-
-<img data-src="img/ethology_overview.png" class="r-stretch"><ul>
-<li>Mix-and-match computer vision tools for animal behaviour analysis.</li>
-<li>Still under early development (talk to <em>Sofía</em>!)</li>
-</ul>
-<div class="footer">
-<p><a href="https://ethology.neuroinformatics.dev/">ethology.neuroinformatics.dev</a></p>
-</div>
-</section>
-<section id="what-happens-after-tracking" class="slide level2">
+<section id="what-happens-after-tracking" class="slide level2 smaller">
 <h2>What happens after tracking?</h2>
-
-<img data-src="img/gap_after_tracking.png" class="r-stretch"></section>
+<p><img data-src="img/gap_after_tracking.png" height="250"></p>
+<ul>
+<li class="fragment">Lack of standardised data formats and tools</li>
+<li class="fragment">Lots of fragile ‘in-house’ scripts</li>
+<li class="fragment">Piles of un-analysed data</li>
+</ul>
+</section>
+<section>
+<section id="movement" class="title-slide slide level1 center">
+<h1>movement</h1>
+<p>a Python toolbox for analysing animal motion tracks.</p>
+</section>
 <section id="movement-overview" class="slide level2 smaller">
 <h2><code>movement</code> overview</h2>
-<p><img data-src="img/movement_overview.png" height="450"></p>
-
+<p><img data-src="img/movement_overview.png" height="500"></p>
 <div class="footer">
 <p><a href="https://movement.neuroinformatics.dev/">movement.neuroinformatics.dev</a></p>
 </div>
+</section>
+<section id="from-any-format-to-a-tidy-dataset" class="slide level2 smaller">
+<h2>From any format to a tidy dataset</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/movement_poses_io.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+</figure>
+</div>
+
 <aside><div>
-<p><i class="fa-solid fa-download" aria-label="download"></i> ~60k downloads (PyPI + conda-forge)</p>
-<p><i class="fa-brands fa-github" aria-label="github"></i> 26 code contributors, 50% from outside UCL</p>
-<p><i class="fa-solid fa-message" aria-label="message"></i> Public forum hosts 82 members across 53 threads</p>
+<p>See <a href="https://movement.neuroinformatics.dev/latest/user_guide/input_output.html">movement.neuroinformatics.dev/latest/user_guide/input_output.html</a></p>
 </div></aside></section>
-<section id="movement-example-applications" class="slide level2 smaller">
-<h2><code>movement</code> example applications</h2>
-<div class="quarto-layout-panel" data-layout="[[25, 25, 20, 20], [40, 20, 40]]">
-<div class="quarto-layout-row">
-<div class="fragment quarto-layout-cell" data-fragment-index="2" style="flex-basis: 27.8%;justify-content: center;">
-<p><img data-src="img/centroid_trajectory.png"></p>
+<section id="a-movement-dataset" class="slide level2 smaller">
+<h2>A <code>movement</code> dataset</h2>
+<div id="b866d383" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> load_dataset(file_path, source_software<span class="op">=</span><span class="st">"SLEAP"</span>, fps<span class="op">=</span><span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="fragment quarto-layout-cell" data-fragment-index="2" style="flex-basis: 27.8%;justify-content: center;">
-<p><img data-src="img/occupancy_heatmap.png"></p>
+<div class="fragment">
+<div id="cd735c5a" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<iframe srcdoc="<link href=&quot;https://fonts.googleapis.com/css2?family=Barlow&amp;display=swap&quot; rel=&quot;stylesheet&quot;><body style=&quot;font-family: Barlow, sans-serif; margin: 0;&quot;><div><svg style=&quot;position: absolute; width: 0; height: 0; overflow: hidden&quot;>
+<defs>
+<symbol id=&quot;icon-database&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z&quot;></path>
+<path d=&quot;M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+<path d=&quot;M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+</symbol>
+<symbol id=&quot;icon-file-text2&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z&quot;></path>
+<path d=&quot;M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme=&quot;dark&quot;],
+html[data-theme=&quot;dark&quot;],
+body[data-theme=&quot;dark&quot;],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: &quot;►&quot;;
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: &quot;▼&quot;;
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: &quot;📂&quot;;
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: &quot;📁&quot;;
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: &quot;(&quot;;
+}
+
+.xr-dim-list:after {
+  content: &quot;)&quot;;
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: &quot;,&quot;;
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&amp;lt;xarray.Dataset&amp;gt; Size: 2MB
+Dimensions:     (time: 9000, space: 2, keypoint: 7, individual: 2)
+Coordinates: (4)
+Data variables:
+    position    (time, space, keypoint, individual) float32 1MB 796.5 ... nan
+    confidence  (time, keypoint, individual) float32 504kB 0.9292 0.8582 ... 0.0
+Attributes: (5)</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-e4a2a0fb-29ff-4709-a830-35bdabb41f42' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-e4a2a0fb-29ff-4709-a830-35bdabb41f42' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 9000</li><li><span class='xr-has-index'>space</span>: 2</li><li><span class='xr-has-index'>keypoint</span>: 7</li><li><span class='xr-has-index'>individual</span>: 2</li></ul></div></li><li class='xr-section-item'><input id='section-694cd325-28f2-44ca-8ba2-5be8b4e950e7' class='xr-section-summary-in' type='checkbox' /><label for='section-694cd325-28f2-44ca-8ba2-5be8b4e950e7' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(4)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-8b28d54e-1873-47b0-8c1e-1f2b538973aa' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-8b28d54e-1873-47b0-8c1e-1f2b538973aa' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-c82edb02-eded-4146-8909-485ef82b081a' class='xr-all-data-in' type='checkbox'><label for='data-all-c82edb02-eded-4146-8909-485ef82b081a' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.02 0.04 ... 179.9 180.0 180.0</div><input id='attrs-2f332b1d-b0ec-4de1-8ad4-99316c265c74' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-2f332b1d-b0ec-4de1-8ad4-99316c265c74' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-33ba364d-7c8d-43fa-a8f2-ea9fe56d1af4' class='xr-var-data-in' type='checkbox'><label for='data-33ba364d-7c8d-43fa-a8f2-ea9fe56d1af4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([0.0000e+00, 2.0000e-02, 4.0000e-02, ..., 1.7994e+02, 1.7996e+02,
+       1.7998e+02], shape=(9000,))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>space</span></div><div class='xr-var-dims'>(space)</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;x&amp;#x27; &amp;#x27;y&amp;#x27;</div><input id='attrs-e5606cd5-6b13-4c6c-b130-53c4bbc9d865' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-e5606cd5-6b13-4c6c-b130-53c4bbc9d865' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-14d2b2bb-ba16-429d-8360-e64b6963c154' class='xr-var-data-in' type='checkbox'><label for='data-14d2b2bb-ba16-429d-8360-e64b6963c154' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;x&amp;#x27;, &amp;#x27;y&amp;#x27;], dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>keypoint</span></div><div class='xr-var-dims'>(keypoint)</div><div class='xr-var-dtype'>&amp;lt;U9</div><div class='xr-var-preview xr-preview'>&amp;#x27;Nose&amp;#x27; &amp;#x27;EarLeft&amp;#x27; ... &amp;#x27;TailBase&amp;#x27;</div><input id='attrs-b5395bb2-5926-47aa-aa71-411f5c241cd2' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-b5395bb2-5926-47aa-aa71-411f5c241cd2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3e5d5361-ef57-4e84-9087-33f2177e5cd0' class='xr-var-data-in' type='checkbox'><label for='data-3e5d5361-ef57-4e84-9087-33f2177e5cd0' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;Nose&amp;#x27;, &amp;#x27;EarLeft&amp;#x27;, &amp;#x27;EarRight&amp;#x27;, &amp;#x27;Neck&amp;#x27;, &amp;#x27;BodyUpper&amp;#x27;, &amp;#x27;BodyLower&amp;#x27;,
+       &amp;#x27;TailBase&amp;#x27;], dtype=&amp;#x27;&amp;lt;U9&amp;#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>individual</span></div><div class='xr-var-dims'>(individual)</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;1&amp;#x27; &amp;#x27;2&amp;#x27;</div><input id='attrs-705f38f5-ae8a-4a66-b84a-0ed6a6a573a8' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-705f38f5-ae8a-4a66-b84a-0ed6a6a573a8' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1fc4b0f9-5e18-4fd4-842f-e233175c1398' class='xr-var-data-in' type='checkbox'><label for='data-1fc4b0f9-5e18-4fd4-842f-e233175c1398' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;1&amp;#x27;, &amp;#x27;2&amp;#x27;], dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-232e6fda-16e3-4805-9470-f71d30495844' class='xr-section-summary-in' type='checkbox' checked /><label for='section-232e6fda-16e3-4805-9470-f71d30495844' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-fd5d99c1-4905-4d6b-ab22-3202e63e9eb7' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-fd5d99c1-4905-4d6b-ab22-3202e63e9eb7' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-d5fd99e6-949b-4df5-b960-d8893c402271' class='xr-all-data-in' type='checkbox'><label for='data-all-d5fd99e6-949b-4df5-b960-d8893c402271' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>position</span></div><div class='xr-var-dims'>(time, space, keypoint, individual)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>796.5 724.5 812.8 ... 539.9 nan</div><input id='attrs-12b0d3d6-9cc3-47bf-af94-e1b6f11989f4' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-12b0d3d6-9cc3-47bf-af94-e1b6f11989f4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a1bd49ce-713e-4a76-8bba-2e8875a32a86' class='xr-var-data-in' type='checkbox'><label for='data-a1bd49ce-713e-4a76-8bba-2e8875a32a86' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[[ 796.47314 ,  724.50464 ],
+         [ 812.7791  ,  721.03235 ],
+         [ 816.9322  ,  704.87585 ],
+         ...,
+         [ 840.7488  ,  704.7664  ],
+         [ 860.94714 ,  696.9818  ],
+         [ 891.86694 ,  696.5501  ]],
+
+        [[ 843.9411  , 1013.0088  ],
+         [ 853.02704 ,  984.7694  ],
+         [ 836.6645  ,  992.73926 ],
+         ...,
+         [ 852.37103 ,  969.5139  ],
+         [ 852.46027 ,  956.7811  ],
+         [ 852.8248  ,  940.1626  ]]],
+
+
+       [[[ 784.9976  ,  724.7622  ],
+         [ 804.41455 ,  721.14667 ],
+         [ 808.7286  ,  705.17615 ],
+...
+         [ 548.5738  ,  124.4707  ],
+         [ 539.9726  ,         nan]]],
+
+
+       [[[1168.8281  ,  628.0149  ],
+         [1164.842   ,  636.7952  ],
+         [1149.0544  ,  648.0165  ],
+         ...,
+         [1148.6505  ,  656.44324 ],
+         [1140.6172  ,  667.7969  ],
+         [1124.6349  ,         nan]],
+
+        [[ 612.5953  ,   96.91025 ],
+         [ 588.73206 ,  112.90335 ],
+         [ 596.61346 ,   96.67566 ],
+         ...,
+         [ 572.3625  ,  116.7138  ],
+         [ 552.75    ,  124.54907 ],
+         [ 539.917   ,         nan]]]],
+      shape=(9000, 2, 7, 2), dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>confidence</span></div><div class='xr-var-dims'>(time, keypoint, individual)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.9292 0.8582 0.9183 ... 0.8343 0.0</div><input id='attrs-eb6a15fb-95f9-4b32-b410-b24ba8bee493' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-eb6a15fb-95f9-4b32-b410-b24ba8bee493' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7f608bcf-fad7-483a-91c7-781d617fef4c' class='xr-var-data-in' type='checkbox'><label for='data-7f608bcf-fad7-483a-91c7-781d617fef4c' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[0.9292158 , 0.85823977],
+        [0.91834486, 0.9425898 ],
+        [0.9423268 , 1.0327555 ],
+        ...,
+        [1.0818218 , 1.0189738 ],
+        [0.82583773, 1.0566478 ],
+        [0.61231655, 0.7511665 ]],
+
+       [[0.87165236, 0.87277526],
+        [0.9183895 , 0.91004723],
+        [0.8998653 , 1.0173767 ],
+        ...,
+        [1.0842742 , 1.0057921 ],
+        [0.8515047 , 1.0472274 ],
+        [0.76587516, 0.7506779 ]],
+
+       [[0.83031344, 0.8633507 ],
+        [0.8614834 , 0.9128488 ],
+        [0.8628435 , 1.0143896 ],
+        ...,
+...
+        ...,
+        [0.9772766 , 0.85115355],
+        [0.9786657 , 0.61859107],
+        [0.88060284, 0.        ]],
+
+       [[0.8607382 , 0.5399062 ],
+        [0.9647669 , 0.8537044 ],
+        [0.9817054 , 0.8100933 ],
+        ...,
+        [1.0091084 , 0.8482252 ],
+        [0.9706513 , 0.6101817 ],
+        [0.8690833 , 0.        ]],
+
+       [[0.8661687 , 0.53857213],
+        [0.9934075 , 0.8632442 ],
+        [1.0423936 , 0.81270623],
+        ...,
+        [0.9675762 , 0.8551186 ],
+        [0.9172935 , 0.59800303],
+        [0.83427495, 0.        ]]], shape=(9000, 7, 2), dtype=float32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-a425b0a6-aa01-4679-bd68-b7ab7be99b6c' class='xr-section-summary-in' type='checkbox' /><label for='section-a425b0a6-aa01-4679-bd68-b7ab7be99b6c' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(5)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>source_software</span></dt><dd>SLEAP</dd><dt><span>fps</span></dt><dd>50.0</dd><dt><span>time_unit</span></dt><dd>seconds</dd><dt><span>ds_type</span></dt><dd>poses</dd><dt><span>source_file</span></dt><dd>/home/runner/.movement/data/poses/SLEAP_two-mice_octagon.analysis.h5</dd></dl></div></li></ul></div></div></body>" style="width: 100%; height: 240px; border: none;"></iframe>
 </div>
-<div class="fragment quarto-layout-cell" data-fragment-index="3" style="flex-basis: 22.2%;justify-content: center;">
-<p><img data-src="img/rois.png"></p>
-</div>
-<div class="fragment quarto-layout-cell" data-fragment-index="3" style="flex-basis: 22.2%;justify-content: center;">
-<p><img data-src="img/head_direction_angle.png"></p>
 </div>
 </div>
-<div class="quarto-layout-row">
-<div class="fragment quarto-layout-cell" data-fragment-index="1" style="flex-basis: 40.0%;justify-content: center;">
-<p><img data-src="img/raw_vs_clean.png"></p>
+<div class="fragment">
+<div id="15fc93c5" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a>centroid <span class="op">=</span> ds.position.sel(individual<span class="op">=</span><span class="st">"1"</span>).mean(dim<span class="op">=</span><span class="st">"keypoint"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="fragment quarto-layout-cell" data-fragment-index="4" style="flex-basis: 20.0%;justify-content: center;">
-<p><img data-src="img/pupil_keypoints.png"></p>
 </div>
-<div class="fragment quarto-layout-cell" data-fragment-index="4" style="flex-basis: 40.0%;justify-content: center;">
-<p><img data-src="img/pupil_velocity_black.png"></p>
+<div class="fragment">
+<div id="e2b486a5" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<iframe srcdoc="<link href=&quot;https://fonts.googleapis.com/css2?family=Barlow&amp;display=swap&quot; rel=&quot;stylesheet&quot;><body style=&quot;font-family: Barlow, sans-serif; margin: 0;&quot;><div><svg style=&quot;position: absolute; width: 0; height: 0; overflow: hidden&quot;>
+<defs>
+<symbol id=&quot;icon-database&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z&quot;></path>
+<path d=&quot;M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+<path d=&quot;M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+</symbol>
+<symbol id=&quot;icon-file-text2&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z&quot;></path>
+<path d=&quot;M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme=&quot;dark&quot;],
+html[data-theme=&quot;dark&quot;],
+body[data-theme=&quot;dark&quot;],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: &quot;►&quot;;
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: &quot;▼&quot;;
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: &quot;📂&quot;;
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: &quot;📁&quot;;
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: &quot;(&quot;;
+}
+
+.xr-dim-list:after {
+  content: &quot;)&quot;;
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: &quot;,&quot;;
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&amp;lt;xarray.DataArray &amp;#x27;position&amp;#x27; (time: 9000, space: 2)&amp;gt; Size: 72kB
+834.4 848.5 825.3 847.6 816.8 844.5 ... 566.1 1.15e+03 571.4 1.15e+03 578.8
+Coordinates: (3)</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataArray</div><div class='xr-obj-name'>&amp;#x27;position&amp;#x27;</div><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 9000</li><li><span class='xr-has-index'>space</span>: 2</li></ul></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-array-wrap'><input id='section-9d09c5e9-8ab9-44f7-ac7b-b02060cd8280' class='xr-array-in' type='checkbox' ><label for='section-9d09c5e9-8ab9-44f7-ac7b-b02060cd8280' title='Show/hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-array-preview xr-preview'><span>834.4 848.5 825.3 847.6 816.8 ... 566.1 1.15e+03 571.4 1.15e+03 578.8</span></div><div class='xr-array-data'><pre>array([[ 834.402  ,  848.4788 ],
+       [ 825.2821 ,  847.576  ],
+       [ 816.78955,  844.5428 ],
+       ...,
+       [1149.5208 ,  566.07263],
+       [1149.5304 ,  571.41614],
+       [1150.3914 ,  578.7538 ]], shape=(9000, 2), dtype=float32)</pre></div></div></li><li class='xr-section-item'><input id='section-39db4b03-7b9e-41c4-912d-1978e2194c36' class='xr-section-summary-in' type='checkbox' /><label for='section-39db4b03-7b9e-41c4-912d-1978e2194c36' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(3)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-2ce77950-7dc1-4294-a06b-85f708cbccb4' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-2ce77950-7dc1-4294-a06b-85f708cbccb4' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-ab7b17ea-1321-4736-9f5f-ce03bee5977c' class='xr-all-data-in' type='checkbox'><label for='data-all-ab7b17ea-1321-4736-9f5f-ce03bee5977c' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.02 0.04 ... 179.9 180.0 180.0</div><input id='attrs-570ecfca-916b-4319-9f30-d642dce52823' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-570ecfca-916b-4319-9f30-d642dce52823' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0fdc3c29-b76a-4695-ba76-1efe1fe2cfd5' class='xr-var-data-in' type='checkbox'><label for='data-0fdc3c29-b76a-4695-ba76-1efe1fe2cfd5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([0.0000e+00, 2.0000e-02, 4.0000e-02, ..., 1.7994e+02, 1.7996e+02,
+       1.7998e+02], shape=(9000,))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>space</span></div><div class='xr-var-dims'>(space)</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;x&amp;#x27; &amp;#x27;y&amp;#x27;</div><input id='attrs-376873ae-c199-46b0-8ace-e52ddd9af501' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-376873ae-c199-46b0-8ace-e52ddd9af501' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-99ff93e0-9814-4582-8310-631a0319f85d' class='xr-var-data-in' type='checkbox'><label for='data-99ff93e0-9814-4582-8310-631a0319f85d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;x&amp;#x27;, &amp;#x27;y&amp;#x27;], dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>individual</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;1&amp;#x27;</div><input id='attrs-efae4c90-e678-42b4-9888-9f4cf8fbe2ad' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-efae4c90-e678-42b4-9888-9f4cf8fbe2ad' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ac8f7ace-8798-4b32-903d-1e4be0a8d790' class='xr-var-data-in' type='checkbox'><label for='data-ac8f7ace-8798-4b32-903d-1e4be0a8d790' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(&amp;#x27;1&amp;#x27;, dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li></ul></div></li></ul></div></div></body>" style="width: 100%; height: 110px; border: none;"></iframe>
 </div>
 </div>
 </div>
 
 <div class="footer">
-<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Elevated Plus Maze</strong> from <em>Loukia Katsouri</em> | <strong>Pupil Tracking</strong> from <em>Sepi Keshavarzi</em>.</p>
+<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Octagon</strong> from <em>Mehul Rastogi</em>.</p>
 </div>
 <aside><div>
-<p>See also <a href="https://movement.neuroinformatics.dev/">movement.neuroinformatics.dev</a> &gt; Examples</p>
+<p>See also <a href="https://movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html">movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html</a></p>
 </div></aside></section>
-<section id="movement-gui" class="slide level2">
-<h2><code>movement</code> GUI</h2>
-<video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="img/gui_tracks_demo.mp4"></video>
+<section id="quick-plots" class="slide level2 smaller">
+<h2>Quick plots</h2>
+<div class="r-stack">
+<p><img data-src="img/movement_epm_trajectory.png" height="500"></p>
+<p><img data-src="img/movement_epm_occupancy.png" class="fragment" height="500"></p>
+</div>
 <div class="footer">
-<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a> from <em>Ann Duan’s Lab</em>.</p>
+<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Elevated Plus Maze</strong> from <em>Loukia Katsouri</em>.</p>
 </div>
 </section>
-<section id="movement-outlook" class="slide level2 smaller">
-<h2><code>movement</code> outlook</h2>
-<div class="{columns}">
-<div class="column" style="width:70%;">
-<div class="fragment" data-fragment-index="1">
-<p>More advanced methods for outlier detection &amp; smoothing</p>
-<ul>
-<li><span class="emoji" data-emoji="hourglass_flowing_sand">⏳</span> <a href="https://github.com/paninski-lab/eks">EKS</a> &gt; <code>movement</code> data loader (in progress, <a href="https://github.com/neuroinformatics-unit/movement/pull/670">PR #670</a>)</li>
-<li><span class="emoji" data-emoji="thinking">🤔</span> Incorporate approaches from <a href="https://lightning-pose.readthedocs.io/en/latest/">LightningPose</a> &amp; <a href="https://github.com/paninski-lab/eks">EKS</a></li>
-</ul>
+<section id="cleaning-tracks" class="slide level2 smaller scrollable">
+<h2>Cleaning tracks</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="r-stack">
+<p><img data-src="img/movement_epm_cleaning_axes.png"></p>
+<p><img data-src="img/movement_epm_cleaning_raw.png"></p>
+<p><img data-src="img/movement_epm_cleaning_cleaned.png" class="fragment" data-fragment-index="1"></p>
 </div>
-<div class="fragment" data-fragment-index="2">
-<p>Modules for specialised applications</p>
-<ul>
-<li><span class="emoji" data-emoji="thinking">🤔</span> gait analysis, pupillometry, collective behaviour</li>
-</ul>
-</div>
-<div class="fragment" data-fragment-index="3">
-<p>Integration with tools for neurophysiological data analysis</p>
-<ul>
-<li><span class="emoji" data-emoji="thinking">🤔</span> Leverage <a href="https://nwb.org/">NWB</a> + <a href="https://pynapple.org/">pynapple</a></li>
-</ul>
-</div>
-</div><div class="column fragment" data-fragment-index="3" style="width:30%;">
-<p><img data-src="img/neural_behaviour_correlation.png"></p>
+</div><div class="column fragment" data-fragment-index="1" style="width:40%;">
+<p>Using <a href="https://movement.neuroinformatics.dev/latest/api/movement.filtering.html">movement.filtering</a>:</p>
+<ol type="1">
+<li>Drop points with low confidence</li>
+<li>Smooth with a rolling median</li>
+<li>Fill short gaps by linear interpolation</li>
+</ol>
 </div></div>
+<div class="footer">
+<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Elevated Plus Maze</strong> from <em>Loukia Katsouri</em>.</p>
+</div>
 </section>
-<section id="what-about-behaviour-segmentation" class="slide level2 smaller">
-<h2>What about behaviour segmentation?</h2>
-<div class="{columns}">
-<div class="column" style="width:50%;">
-<p><img data-src="img/behaviour_segmentation.png"></p>
-</div><div class="column" style="width:50%;">
-<p>We have explored some existing tools:</p>
-<ul>
-<li><a href="https://keypoint-moseq.readthedocs.io/en/latest/">keypoint-moseq</a> (unsupervised)</li>
-<li><a href="https://github.com/KumarLabJax/JABS-behavior-classifier">JABS-behavior-classifier</a> (supervised)</li>
-</ul>
-<p>Would love to hear your experiences with others!</p>
+<section id="quantifying-motion" class="slide level2 smaller">
+<h2>Quantifying motion</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
+<p><img data-src="img/movement_bees_still.png" style="margin-top: 40px;"></p>
+</div><div class="column" style="width:70%;">
+<div class="r-stack">
+<p><img data-src="img/movement_bees_metrics_1.png" class="fragment"></p>
+<p><img data-src="img/movement_bees_metrics_2.png" class="fragment"></p>
+</div>
 </div></div>
-<div class="callout callout-note callout-titled callout-style-default">
+<div class="fragment">
+<p>Also in <a href="https://movement.neuroinformatics.dev/latest/api/movement.kinematics.html">movement.kinematics</a>: acceleration, angular velocity, path length and sinuosity, and more …</p>
+</div>
+<div class="footer">
+<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Two bees</strong> from <em>Pereira et al., Nature Methods, 2022</em>.</p>
+</div>
+</section>
+<section id="scripting-with-movement" class="slide level2 smaller">
+<h2>Scripting with <code>movement</code></h2>
+<div class="fragment">
+<div id="7fb6223c" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-code-line-numbers="1|2|3|4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a>ds <span class="op">=</span> load_dataset(file_path, source_software<span class="op">=</span><span class="st">"SLEAP"</span>, fps<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>ds <span class="op">=</span> ds.sel(individual<span class="op">=</span><span class="st">"1"</span>, keypoint<span class="op">=</span>[<span class="st">"Nose"</span>, <span class="st">"BodyUpper"</span>, <span class="st">"TailBase"</span>])</span>
+<span id="cb3-3"><a href="" aria-label="3"></a>ds[<span class="st">"position_smooth"</span>] <span class="op">=</span> rolling_filter(ds[<span class="st">"position"</span>], window<span class="op">=</span><span class="dv">5</span>, statistic<span class="op">=</span><span class="st">"median"</span>)</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>ds[<span class="st">"speed"</span>] <span class="op">=</span> compute_speed(ds[<span class="st">"position_smooth"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="fragment">
+<div id="5808ecc3" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<iframe srcdoc="<link href=&quot;https://fonts.googleapis.com/css2?family=Barlow&amp;display=swap&quot; rel=&quot;stylesheet&quot;><body style=&quot;font-family: Barlow, sans-serif; margin: 0;&quot;><div><svg style=&quot;position: absolute; width: 0; height: 0; overflow: hidden&quot;>
+<defs>
+<symbol id=&quot;icon-database&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z&quot;></path>
+<path d=&quot;M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+<path d=&quot;M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z&quot;></path>
+</symbol>
+<symbol id=&quot;icon-file-text2&quot; viewBox=&quot;0 0 32 32&quot;>
+<path d=&quot;M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z&quot;></path>
+<path d=&quot;M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+<path d=&quot;M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z&quot;></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme=&quot;dark&quot;],
+html[data-theme=&quot;dark&quot;],
+body[data-theme=&quot;dark&quot;],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: &quot;►&quot;;
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: &quot;▼&quot;;
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: &quot;📂&quot;;
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: &quot;📁&quot;;
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: &quot;(&quot;;
+}
+
+.xr-dim-list:after {
+  content: &quot;)&quot;;
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: &quot;,&quot;;
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&amp;lt;xarray.Dataset&amp;gt; Size: 1MB
+Dimensions:          (time: 9000, space: 2, keypoint: 3)
+Coordinates: (4)
+Data variables:
+    position         (time, space, keypoint) float32 216kB 796.5 840.7 ... 539.9
+    confidence       (time, keypoint) float32 108kB 0.9292 1.082 ... 0.8343
+    position_smooth  (time, space, keypoint) float64 432kB 785.0 832.5 ... 539.9
+    speed            (time, keypoint) float64 216kB 0.0 0.0 0.0 ... 0.0 0.0 2.78
+Attributes: (5)</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-50a01611-b17b-45e3-bab7-7ae755c14516' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-50a01611-b17b-45e3-bab7-7ae755c14516' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 9000</li><li><span class='xr-has-index'>space</span>: 2</li><li><span class='xr-has-index'>keypoint</span>: 3</li></ul></div></li><li class='xr-section-item'><input id='section-b362074b-e3a6-4e16-be1d-3035d6741331' class='xr-section-summary-in' type='checkbox' /><label for='section-b362074b-e3a6-4e16-be1d-3035d6741331' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(4)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-89a1a0fb-f697-43bd-adf1-285ba5e09f2b' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-89a1a0fb-f697-43bd-adf1-285ba5e09f2b' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-0f50adf1-a2a2-4082-92f5-49acea88048f' class='xr-all-data-in' type='checkbox'><label for='data-all-0f50adf1-a2a2-4082-92f5-49acea88048f' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.02 0.04 ... 179.9 180.0 180.0</div><input id='attrs-e5f9480d-1a07-4536-8c67-4bedda859d7c' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-e5f9480d-1a07-4536-8c67-4bedda859d7c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-99f3bf36-bc4f-4e86-9200-c229dc63ac02' class='xr-var-data-in' type='checkbox'><label for='data-99f3bf36-bc4f-4e86-9200-c229dc63ac02' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([0.0000e+00, 2.0000e-02, 4.0000e-02, ..., 1.7994e+02, 1.7996e+02,
+       1.7998e+02], shape=(9000,))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>space</span></div><div class='xr-var-dims'>(space)</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;x&amp;#x27; &amp;#x27;y&amp;#x27;</div><input id='attrs-fa1e66fc-eda2-45b2-ac71-e8a70c8f8747' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-fa1e66fc-eda2-45b2-ac71-e8a70c8f8747' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-672a2fee-82a0-462e-9c2a-a728e04d975d' class='xr-var-data-in' type='checkbox'><label for='data-672a2fee-82a0-462e-9c2a-a728e04d975d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;x&amp;#x27;, &amp;#x27;y&amp;#x27;], dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>keypoint</span></div><div class='xr-var-dims'>(keypoint)</div><div class='xr-var-dtype'>&amp;lt;U9</div><div class='xr-var-preview xr-preview'>&amp;#x27;Nose&amp;#x27; &amp;#x27;BodyUpper&amp;#x27; &amp;#x27;TailBase&amp;#x27;</div><input id='attrs-915c75c9-6fac-4982-ac8b-6434a5572b85' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-915c75c9-6fac-4982-ac8b-6434a5572b85' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4ed26cfe-c6e7-44f1-b553-df336a8a487f' class='xr-var-data-in' type='checkbox'><label for='data-4ed26cfe-c6e7-44f1-b553-df336a8a487f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&amp;#x27;Nose&amp;#x27;, &amp;#x27;BodyUpper&amp;#x27;, &amp;#x27;TailBase&amp;#x27;], dtype=&amp;#x27;&amp;lt;U9&amp;#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>individual</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>&amp;lt;U1</div><div class='xr-var-preview xr-preview'>&amp;#x27;1&amp;#x27;</div><input id='attrs-7d3be49d-7e33-4021-b055-a01f2e49f6f1' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-7d3be49d-7e33-4021-b055-a01f2e49f6f1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-07b95f08-d907-454e-9f50-121da3eef6b0' class='xr-var-data-in' type='checkbox'><label for='data-07b95f08-d907-454e-9f50-121da3eef6b0' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(&amp;#x27;1&amp;#x27;, dtype=&amp;#x27;&amp;lt;U1&amp;#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-a8469e0e-270b-4252-ab18-aeb187bd2927' class='xr-section-summary-in' type='checkbox' checked /><label for='section-a8469e0e-270b-4252-ab18-aeb187bd2927' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(4)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-756f832d-e6b6-424b-b478-bf414026a598' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-756f832d-e6b6-424b-b478-bf414026a598' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-b6199d2b-6269-40c9-bed7-d983ddb10ce2' class='xr-all-data-in' type='checkbox'><label for='data-all-b6199d2b-6269-40c9-bed7-d983ddb10ce2' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>position</span></div><div class='xr-var-dims'>(time, space, keypoint)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>796.5 840.7 891.9 ... 572.4 539.9</div><input id='attrs-953893db-7f53-4376-8713-9e9d00012542' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-953893db-7f53-4376-8713-9e9d00012542' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-20ef5304-eb3f-4c0d-ac70-e6b50b7cc4b9' class='xr-var-data-in' type='checkbox'><label for='data-20ef5304-eb3f-4c0d-ac70-e6b50b7cc4b9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[ 796.47314,  840.7488 ,  891.86694],
+        [ 843.9411 ,  852.37103,  852.8248 ]],
+
+       [[ 784.9976 ,  832.52625,  880.7444 ],
+        [ 840.1928 ,  852.06903,  852.4241 ]],
+
+       [[ 776.3414 ,  824.22943,  872.16034],
+        [ 837.2373 ,  848.90063,  849.3308 ]],
+
+       ...,
+
+       [[1172.0912 , 1148.2108 , 1116.7383 ],
+        [ 592.16437,  559.6321 ,  539.7411 ]],
+
+       [[1168.5267 , 1148.2814 , 1120.4642 ],
+        [ 601.106  ,  564.36743,  539.9726 ]],
+
+       [[1168.8281 , 1148.6505 , 1124.6349 ],
+        [ 612.5953 ,  572.3625 ,  539.917  ]]],
+      shape=(9000, 2, 3), dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>confidence</span></div><div class='xr-var-dims'>(time, keypoint)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.9292 1.082 ... 0.9676 0.8343</div><input id='attrs-21e075ab-c07a-49d3-b46c-0ef39931d15b' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-21e075ab-c07a-49d3-b46c-0ef39931d15b' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a9da2a52-97ad-4929-b292-b494b7a7267f' class='xr-var-data-in' type='checkbox'><label for='data-a9da2a52-97ad-4929-b292-b494b7a7267f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[0.9292158 , 1.0818218 , 0.61231655],
+       [0.87165236, 1.0842742 , 0.76587516],
+       [0.83031344, 1.1055868 , 0.8364113 ],
+       ...,
+       [0.86604977, 0.9772766 , 0.88060284],
+       [0.8607382 , 1.0091084 , 0.8690833 ],
+       [0.8661687 , 0.9675762 , 0.83427495]],
+      shape=(9000, 3), dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>position_smooth</span></div><div class='xr-var-dims'>(time, space, keypoint)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>785.0 832.5 880.7 ... 564.4 539.9</div><input id='attrs-14c0a1c0-9026-4043-b4f3-996e376ebbed' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-14c0a1c0-9026-4043-b4f3-996e376ebbed' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c5c82aef-7645-4147-961c-862184d48328' class='xr-var-data-in' type='checkbox'><label for='data-c5c82aef-7645-4147-961c-862184d48328' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>log</span></dt><dd>[
+  {
+    &amp;quot;operation&amp;quot;: &amp;quot;rolling_filter&amp;quot;,
+    &amp;quot;datetime&amp;quot;: &amp;quot;2026-12-16 11:11:37.871817&amp;quot;,
+    &amp;quot;window&amp;quot;: &amp;quot;5&amp;quot;,
+    &amp;quot;statistic&amp;quot;: &amp;quot;&amp;#x27;median&amp;#x27;&amp;quot;,
+    &amp;quot;min_periods&amp;quot;: &amp;quot;None&amp;quot;,
+    &amp;quot;print_report&amp;quot;: &amp;quot;False&amp;quot;
+  }
+]</dd></dl></div><div class='xr-var-data'><pre>array([[[ 784.99761963,  832.52624512,  880.74438477],
+        [ 840.19281006,  852.06903076,  852.42407227]],
+
+       [[ 784.99761963,  832.52624512,  880.74438477],
+        [ 840.19281006,  852.06903076,  852.42407227]],
+
+       [[ 776.34136963,  824.22943115,  872.16033936],
+        [ 837.23730469,  848.90063477,  852.42407227]],
+
+       ...,
+
+       [[1172.09118652, 1148.21081543, 1117.03112793],
+        [ 592.16436768,  559.63208008,  539.97259521]],
+
+       [[1168.828125  , 1148.28137207, 1120.4642334 ],
+        [ 601.10601807,  564.36743164,  539.97259521]],
+
+       [[1168.828125  , 1148.28137207, 1120.4642334 ],
+        [ 601.10601807,  564.36743164,  539.91699219]]],
+      shape=(9000, 2, 3))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>speed</span></div><div class='xr-var-dims'>(time, keypoint)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 0.0 228.7 ... 0.0 0.0 2.78</div><input id='attrs-5669c4e2-2258-4bd8-8e64-f69a7b6092e8' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-5669c4e2-2258-4bd8-8e64-f69a7b6092e8' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-56b3ee91-d089-46cb-af21-87a8e71da77f' class='xr-var-data-in' type='checkbox'><label for='data-56b3ee91-d089-46cb-af21-87a8e71da77f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[  0.        ,   0.        ,   0.        ],
+       [228.67235849, 222.03019946, 214.60113525],
+       [518.77195738, 598.63221886, 514.86048275],
+       ...,
+       [422.90288656, 304.72896265,  92.15633024],
+       [237.9609766 , 118.39692949,  85.8388929 ],
+       [  0.        ,   0.        ,   2.78015137]], shape=(9000, 3))</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-d00f51d1-00fb-459b-b606-a5a566643761' class='xr-section-summary-in' type='checkbox' /><label for='section-d00f51d1-00fb-459b-b606-a5a566643761' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(5)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>source_software</span></dt><dd>SLEAP</dd><dt><span>fps</span></dt><dd>50.0</dd><dt><span>time_unit</span></dt><dd>seconds</dd><dt><span>ds_type</span></dt><dd>poses</dd><dt><span>source_file</span></dt><dd>/home/runner/.movement/data/poses/SLEAP_two-mice_octagon.analysis.h5</dd></dl></div></li></ul></div></div></body>" style="width: 100%; height: 300px; border: none;"></iframe>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>save_dataset(ds, <span class="st">"my_data_processed.nc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="footer">
+<p><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Octagon</strong> from <em>Mehul Rastogi</em>.</p>
+</div>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<!-- Slide-sized box clips the iframe's unscaled layout box; scale(0.8) x 125% = 100% -->
+<div class="absolute" style="overflow: hidden;top: 0px; left: 0px; width: 1050px; height: 700px; ">
+<iframe src="https://movement.neuroinformatics.dev/latest/examples/index.html" title="movement examples" style="width: 125%; height: 125%; max-width: none; max-height: none; border: none; transform: scale(0.8); transform-origin: top left;">
+</iframe>
+</div>
+<div class="footer">
+<p><a href="https://movement.neuroinformatics.dev/latest/examples/index.html">movement.neuroinformatics.dev/latest/examples</a></p>
+</div>
+</section>
+<section id="movement-gui" class="slide level2 smaller">
+<h2><code>movement</code> GUI</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="img/movement_napari_bees_workflow_2026-10-29.mp4" controls="true" height="500"><a href="img/movement_napari_bees_workflow_2026-10-29.mp4">Video</a></video></p>
+<figcaption><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Two bees</strong> from <em>Pereira et al., Nature Methods, 2022</em>.</figcaption>
+</figure>
+</div>
+<div class="footer">
+<p>See also: https://movement.neuroinformatics.dev/latest/user_guide/gui.html</p>
+</div>
+</section>
+<section id="manually-fixing-tracking-errors" class="slide level2 smaller">
+<h2>Manually fixing tracking errors</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="img/napari_move_keypoints.mp4" controls="true"><a href="img/napari_move_keypoints.mp4">Video</a></video></p>
+<figcaption><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Octagon</strong> from <em>Mehul Rastogi</em>.</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:35%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/anna_teruel.jpg" style="width:60.0%"></p>
+<figcaption>Anna Teruel-Sanchis</figcaption>
+</figure>
+</div>
+<p><img data-src="img/GSoC_logo.svg" style="width:100.0%"></p>
+</div></div>
+
+<aside><div>
+<p>Read Anna’s blog post: <a href="https://neuroinformatics.dev/blog/gsoc_2026_movement_edit_widget.html">neuroinformatics.dev/gsoc-2026-movement</a></p>
+</div></aside></section>
+<section id="regions-of-interest" class="slide level2 smaller">
+<h2>Regions of interest</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="img/Demo_EPM-rois_2026-04-01_2x.mp4" controls="true"><a href="img/Demo_EPM-rois_2026-04-01_2x.mp4">Video</a></video></p>
+<figcaption><a href="https://movement.neuroinformatics.dev/user_guide/input_output.html#sample-data">Sample data</a>: <strong>Elevated Plus Maze</strong> from <em>Loukia Katsouri</em>.</figcaption>
+</figure>
+</div>
+</div><div class="column fragment" style="width:35%;">
+<p>Load regions into <i class="fa-brands fa-python" aria-label="python"></i> <code>movement</code> to compute:</p>
+<ul>
+<li><a href="https://movement.neuroinformatics.dev/latest/api/movement.roi.compute_region_occupancy.html">Region occupancy</a></li>
+<li><a href="https://movement.neuroinformatics.dev/latest/examples/boundary_angles.html">Distances and angles relative to regions</a></li>
+</ul>
+</div></div>
+
+<div class="footer">
+<p>See also: https://movement.neuroinformatics.dev/latest/api/movement.roi.html</p>
+</div>
+<aside><div>
+<p>Developed in collaboration with the <a href="https://www.keshavarzilab.com">Keshavarzi Lab</a> and <a href="https://www.ucl.ac.uk/research-innovation/case-studies/2025/may/movement-python-package-simplifies-analysis-animals-motion">UCL’s Advanced Research Computing</a> (<em>Stella Prins</em> and <em>Will Graham</em>).</p>
+</div></aside></section>
+<section id="the-broader-picture" class="slide level2 smaller">
+<h2>The broader picture</h2>
+<div class="r-stack">
+<p><img data-src="img/neuroethology_workflow_1_video.png" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_2_computer_vision.png" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_3_motion_quantification.png" class="fragment" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_4_behaviour_segmentation.png" class="fragment" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_5_neural_data.png" class="fragment" height="550"></p>
+</div>
+</section>
+<section id="combining-with-neural-time-series" class="slide level2 smaller">
+<h2>Combining with neural time series</h2>
+<div class="r-stack">
+<p><img data-src="img/neuroethology_workflow_neural_column.png" height="550"></p>
+</div>
+<p><img data-src="img/movement_logo.png" class="absolute" style="top: 143px; left: 550px; height: 100px; "></p>
+<p><img data-src="img/pynapple_logo.png" class="absolute" style="top: 471px; left: 513px; height: 50px; "></p>
+<div class="absolute" style="top: 115px; left: 0px; width: 480px; ">
+<ul>
+<li class="fragment">Export any <code>movement</code> variable to <a href="https://pynapple.org/">pynapple</a>.</li>
+<li class="fragment">Compute tuning curves: place cells, head direction cells, etc.</li>
+<li class="fragment"><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> <a href="https://github.com/neuroinformatics-unit/movement/pull/1225">In the works</a>, expect a release in early 2027.</li>
+</ul>
+</div>
+</section>
+<section id="behaviour-segmentation" class="slide level2 smaller">
+<h2>Behaviour segmentation?</h2>
+<div class="r-stack">
+<p><img data-src="img/neuroethology_workflow_segmentation_base.png" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_segmentation_movement_tracks.png" class="fragment" data-fragment-index="1" height="550"></p>
+<p><img data-src="img/neuroethology_workflow_segmentation_movement_kinematics.png" class="fragment" data-fragment-index="3" height="550"></p>
+</div>
+<div class="fragment absolute" data-fragment-index="2" style="top: 305px; left: 90px; width: 100px; ">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/lisbet_logo_dark.png" style="width:100.0%"></p>
+<figcaption><a href="https://docs.lisbet.ai/en/latest/index.html">docs.lisbet.ai</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment absolute" data-fragment-index="2" style="top: 485px; left: 15px; width: 250px; ">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/VAME.gif" style="width:100.0%"></p>
+<figcaption><a href="https://ethoml.github.io/VAME">ethoml.github.io/VAME</a></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="built-on-scientific-python" class="slide level2 smaller">
+<h2>Built on scientific Python</h2>
+<p><code>movement</code> as the <em>scikit-image</em> for animal motion data.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/Scientific-Python-Ecosystem_movement.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="3" style="text-align: center;">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><i class="fa-brands fa-python" aria-label="python"></i> pip &amp; conda install</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><i class="fa-brands fa-windows" aria-label="windows"></i> <i class="fa-brands fa-apple" aria-label="apple"></i> <i class="fa-brands fa-linux" aria-label="linux"></i> Runs on any OS</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><i class="fa-solid fa-laptop" aria-label="laptop"></i> No GPU needed</p>
+</div>
+</div>
+</div>
+</section>
+<section id="movement-community" class="slide level2 smaller">
+<h2><code>movement</code> community</h2>
+<div class="quarto-layout-panel" data-layout-ncol="3" style="text-align: center;">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><span style="font-size: 1em; font-weight: bold;"><i class="fa-solid fa-download" aria-label="download"></i> &gt;110k</span> downloads</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><span style="font-size: 1em; font-weight: bold;"><i class="fa-brands fa-github" aria-label="github"></i> &gt;60</span> contributors</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><span style="font-size: 1em; font-weight: bold;"><i class="fa-solid fa-message" aria-label="message"></i> &gt;400</span> forum members</p>
+</div>
+</div>
+</div>
+<div style="font-size: 0.6em; color: #888; line-height: 1.6;">
+<p><strong>Team:</strong> Niko Sirmpilatze, Chang Huan Lo, Sofía Miñano, Anna Teruel, Adam Tyson</p>
+<p><strong>Contributors:</strong> akseli-ilmanen, Alivia Hossain, Angela Albi, angkul, Aniket, animeshsasan, Ann Duan, Athena Akrami, bhanushali parth hitesh, Brandon Peri, carlocastoldi, CeliaLrt, Chandan P, Dammy Onih, Dhruv, Dhruv yadav, Dimokratis Karamanlis, DPWebster, Eduardo Augusto Almeida lira, Eric Denovellis, Haris shakeel, Harry Carey, Harsh Bhanushali, Harshdip Saha, HMorley, Igor Tatarnikov, Ishaan Shaikh, ishan372or, Iván V, Kasra-Shirvanian, Kunal Dadlani, L_Sowmya, Laura Porta, Lauraschwarz, Loukia Katsouri, Luigi Petrucco, Luiz Tauffer, Mahima Sahu, maxstaras, Mehul Rastogi, Mikkel Roald-Arbøl, Mohamed Reda, ParthChatupale, Pratham P, REYYI SHREYAS, Sahil Kumar Singh, Sajal Kumar Jana, Sanjana soni, Sanna Eriksson Titus, Sarthak Shreshtha, sepidak, shailajaakella, shigrafs, Shreecharana N, Sparsh, Stella Prins, Tushar Das, Tushar-Verma, Varun Singh, Vedant Vakharia, vybhav72954, Will Graham, Yaroslav Halchenko, yvonne0006, Zap777</p>
+</div>
+<div class="fragment">
+<div class="callout callout-tip no-icon callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>No single go-to solution yet</strong></p>
+<p><strong>Join the <code>movement</code></strong></p>
 </div>
 <div class="callout-content">
-<p><span class="emoji" data-emoji="thinking">🤔</span> Is there scope for collaborating on improving existing tools or developing a new robust, easy-to-use interface for behaviour segmentation?</p>
+<ul>
+<li><i class="fa-solid fa-globe" aria-label="globe"></i> Website: <a href="https://movement.neuroinformatics.dev">movement.neuroinformatics.dev</a></li>
+<li><i class="fa-solid fa-comments" aria-label="comments"></i> Discussion forum: <a href="https://neuroinformatics.zulipchat.com/#narrow/stream/406001-Movement">neuroinformatics.zulipchat.com</a></li>
+<li><i class="fa-brands fa-github" aria-label="github"></i> GitHub: <a href="https://github.com/neuroinformatics-unit/movement">neuroinformatics-unit/movement</a></li>
+</ul>
 </div>
 </div>
+</div>
+</div>
+<p><img data-src="img/movement_supporters.png" class="absolute" style="margin: 0 auto; width: 85%;left: 0px; bottom: 40px; right: 0px; "></p>
+</section></section>
+<section>
+<section id="poseinterface" class="title-slide slide level1 center">
+<h1>poseinterface</h1>
+<p>A general-purpose framework for running and comparing pose estimators and point trackers.</p>
+</section>
+<section id="back-to-square-1" class="slide level2 smaller">
+<h2>Back to square 1</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Pose estimation is great, but…</p>
+<p><img data-src="img/neuroethology_workflow_pose_nn.png" style="margin-top: 20px;;width:100.0%"></p>
+</div><div class="column fragment" style="width:50%;">
+<p>It doesn’t solve all problems:</p>
+<ul>
+<li>Struggles with occlusions and multi-animal identity tracking.</li>
+<li>Labelling training frames is still laborious.</li>
+<li>Models don’t generalise across setups and labs.</li>
+</ul>
+</div></div>
+<div class="absolute" style="display: flex; justify-content: space-around; align-items: center;left: 0px; bottom: 10px; right: 0px; ">
+<p><img data-src="img/ibl-core-logo.svg" height="90"></p>
+<p><img data-src="img/SWC_Logo_4C_Blue.png" height="55"></p>
+<p><img data-src="img/aind_logo_dark.svg" height="55"></p>
 </div>
 </section>
-<section id="some-remaining-challenges" class="slide level2 smaller">
-<h2>Some remaining challenges</h2>
-<div class="fragment" data-fragment-index="1">
-<p><strong>1. We are generating and storing vast amounts of video data.</strong></p>
-<p>Determine &amp; share best practices for video compression.</p>
+<section id="which-model-do-you-choose" class="slide level2 smaller">
+<h2>Which model do you choose?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Many shiny new models.</p>
+<p><img data-src="img/neuroethology_workflow_pose_models.png" style="margin-top: 20px;;width:100.0%"></p>
+</div><div class="column fragment" style="width:50%;">
+<p>Which one works for your data?</p>
+<p><img data-src="img/pose_estimation_choices_notitle.png" style="margin-top: 20px;;width:100.0%"></p>
+</div></div>
+</section>
+<section id="comparing-models" class="slide level2 smaller">
+<h2>Comparing models</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Comparing models is (very) hard!</p>
+<p><img data-src="img/pose_benchmark_freely-moving_notitle.png" style="margin-top: 20px;;width:100.0%"></p>
+</div><div class="column fragment" style="width:50%;">
+<p>And conclusions may not generalise.</p>
+<p><img data-src="img/pose_benchmark_head-fixed_notitle.png" style="margin-top: 20px;;width:100.0%"></p>
+</div></div>
+</section>
+<section id="what-about-emerging-methods" class="slide level2 smaller">
+<h2>What about emerging methods?</h2>
+<p>Should we adopt point trackers like <a href="https://deepmind-tapir.github.io/">TAPIR</a> or <a href="https://cotracker3.github.io/">CoTracker3</a>?</p>
+<div class="quarto-layout-panel" data-layout="[[50,50]]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="img/TAPIR-demo.mp4" controls="true"><a href="img/TAPIR-demo.mp4">Video</a></video></p>
+<figcaption>Video from <a href="https://deepmind-tapir.github.io/">TAPIR</a></figcaption>
+</figure>
 </div>
-<div class="fragment" data-fragment-index="1">
-<p><img data-src="img/video_processing.png" height="200"></p>
 </div>
-<div class="fragment" data-fragment-index="2">
-<p><strong>2. Requirements for manual data annotation are honerous.</strong></p>
-<ul>
-<li>Can we leverage self-supervised pre-training like <a href="https://github.com/paninski-lab/beast">beast</a>?</li>
-<li><em>Sofía</em> would be interested in making <code>beast</code> more plug-and-play for various CV tasks.</li>
-</ul>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="img/point_tracking_benchmark.png" class="fragment"></p>
+</div>
+</div>
+</div>
+<div class="footer">
+<p><span class="citation" data-cites="tapir_2023 cotracker3_2024">(<a href="#/references" role="doc-biblioref" onclick="">Doersch et al. 2023</a>; <a href="#/references" role="doc-biblioref" onclick="">Karaev et al. 2024</a>)</span></p>
 </div>
 </section>
-<section id="links" class="slide level2 smaller">
-<h2>Links</h2>
-<h4 id="movement"><i class="fa-brands fa-python" aria-label="python"></i> <code>movement</code></h4>
+<section id="our-solution-poseinterface" class="slide level2 smaller">
+<h2>Our solution: poseinterface</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><i class="fa-solid fa-database" aria-label="database"></i> <strong>PoseMark</strong>, a benchmark corpus with annotated videos.</p>
+<p><img data-src="img/poseinterface_overview_data.png" height="380"></p>
+</div><div class="column" style="width:58%;">
+<div class="fragment">
+<p><i class="fa-brands fa-python" aria-label="python"></i> <code>poseinterface</code>, a general-purpose framework for running and evaluating models on PoseMark.</p>
+<p><img data-src="img/poseinterface_overview_models.png" height="380"></p>
+</div>
+</div></div>
+<div class="fragment absolute" style="bottom: 30px; right: 0px; width: 58%; ">
+<p><i class="fa-solid fa-brain" aria-label="brain"></i> Provide <strong>baseline models</strong> trained on PoseMark.</p>
+</div>
+<div class="footer">
+<p>Mission and roadmap: <a href="https://poseinterface.neuroinformatics.dev/about.html">poseinterface.neuroinformatics.dev/about.html</a></p>
+</div>
+</section>
+<section id="call-for-data" class="slide level2 smaller">
+<h2>Call for data</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><i class="fa-solid fa-database" aria-label="database"></i> <strong>PoseMark</strong>, a benchmark corpus with annotated videos.</p>
+<p><img data-src="img/poseinterface_overview_data.png" height="380"></p>
+</div><div class="column fragment" style="width:45%;">
+<h4 id="what-were-looking-for">What we’re looking for</h4>
 <ul>
-<li><i class="fa-solid fa-globe" aria-label="globe"></i> https://movement.neuroinformatics.dev/</li>
-<li><i class="fa-brands fa-github" aria-label="github"></i> https://github.com/neuroinformatics-unit/movement</li>
+<li><i class="fa-solid fa-video" aria-label="video"></i> Single mouse, freely moving.</li>
+<li><i class="fa-solid fa-tags" aria-label="tags"></i> Already labelled frames and a trained pose estimation model.</li>
+<li><i class="fa-solid fa-lock-open" aria-label="lock-open"></i> Happy for the data to become public (with attribution).</li>
 </ul>
-<h4 id="ethology"><i class="fa-brands fa-python" aria-label="python"></i> <code>ethology</code></h4>
+<div class="fragment">
+<h4 id="whats-in-it-for-you">What’s in it for you</h4>
 <ul>
-<li><i class="fa-solid fa-globe" aria-label="globe"></i> https://ethology.neuroinformatics.dev/</li>
-<li><i class="fa-brands fa-github" aria-label="github"></i> https://github.com/neuroinformatics-unit/ethology</li>
+<li><i class="fa-solid fa-flask" aria-label="flask"></i> Easier to run experiments on your data.</li>
+<li><i class="fa-solid fa-arrow-trend-up" aria-label="arrow-trend-up"></i> Better models optimised for your setup.</li>
 </ul>
-<h4 id="animals-in-motion"><i class="fa-solid fa-book-open" aria-label="book-open"></i> <code>animals-in-motion</code></h4>
+</div>
+</div></div>
+</section>
+<section id="the-poseinterface-team" class="slide level2 smaller">
+<h2>The poseinterface team</h2>
+<p><a href="https://iblcore.org">IBL-Core</a><br>
+Matt Whiteway</p>
+<p><a href="https://neuroinformatics.dev">Neuroinformatics Unit (NIU), Sainsbury Wellcome Centre</a><br>
+Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo, Adam Tyson</p>
+<p><a href="https://www.allenneuraldynamics.org">Allen Institute / Neural Dynamics (AIND)</a><br>
+Sharmi Seshamani, Shailaja Akella, Hilda Azimi</p>
+<div style="margin-top: 40px;">
+<div class="callout callout-tip no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
 <ul>
-<li><i class="fa-solid fa-globe" aria-label="globe"></i> https://animals-in-motion.neuroinformatics.dev/</li>
-<li><i class="fa-brands fa-github" aria-label="github"></i> https://github.com/neuroinformatics-unit/course-animals-in-motion</li>
+<li><i class="fa-solid fa-globe" aria-label="globe"></i> Website: <a href="https://poseinterface.neuroinformatics.dev">poseinterface.neuroinformatics.dev</a></li>
+<li><i class="fa-solid fa-comments" aria-label="comments"></i> Discussion forum: <a href="https://neuroinformatics.zulipchat.com/#narrow/channel/617946-PoseInterface">neuroinformatics.zulipchat.com</a></li>
+<li><i class="fa-brands fa-github" aria-label="github"></i> GitHub: <a href="https://github.com/neuroinformatics-unit/poseinterface">neuroinformatics-unit/poseinterface</a></li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute" style="display: flex; justify-content: space-around; align-items: center;left: 0px; bottom: 10px; right: 0px; ">
+<p><img data-src="img/ibl-core-logo.svg" height="90"></p>
+<p><img data-src="img/SWC_Logo_4C_Blue.png" height="55"></p>
+<p><img data-src="img/aind_logo_dark.svg" height="55"></p>
+</div>
+</section></section>
+<section>
+<section id="teaching-and-outreach" class="title-slide slide level1 center">
+<h1>Teaching and outreach</h1>
 
 </section>
+<section id="animals-in-motion" class="slide level2 smaller">
+<h2>Animals in Motion</h2>
+<p>Hands-on course and online handbook: <a href="https://animals-in-motion.neuroinformatics.dev/">animals-in-motion.neuroinformatics.dev</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/handbook-scope.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="section-1" class="slide level2">
+<h2></h2>
+<div class="absolute" style="overflow: hidden;top: 0px; left: 0px; width: 1050px; height: 700px; ">
+<iframe src="https://animals-in-motion.neuroinformatics.dev/latest/" title="Animals in Motion Handbook" style="width: 125%; height: 125%; max-width: none; max-height: none; border: none; transform: scale(0.8); transform-origin: top left;">
+</iframe>
+</div>
+<div class="footer">
+<p><a href="https://animals-in-motion.neuroinformatics.dev/latest/">animals-in-motion.neuroinformatics.dev</a></p>
+</div>
+</section>
+<section id="open-software-summer-school-v3" class="slide level2 smaller">
+<h2>Open Software Summer School v3</h2>
+<div class="callout callout-tip no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<ul>
+<li>9–20 Aug 2027, at SWC</li>
+<li>Apply via <a href="https://neuroinformatics.dev/open-software-summer-school/index.html">neuroinformatics.dev/open-software-summer-school/</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<img data-src="img/OSSS_2027_schedule_rough.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<section id="get-involved" class="slide level2 smaller">
+<h2>Get involved</h2>
+<div class="link-row fragment">
+<p><img data-src="img/movement_logo.png" style="height: 110px; width: auto;"></p>
+<div>
+<p><strong>movement</strong><br> <i class="fa-solid fa-globe" aria-label="globe"></i> <a href="https://movement.neuroinformatics.dev/">movement.neuroinformatics.dev</a><br> <i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/neuroinformatics-unit/movement">neuroinformatics-unit/movement</a><br> <i class="fa-solid fa-hand-point-right" aria-label="hand-point-right"></i> Try it and give us feedback.</p>
+</div>
+</div>
+<div class="link-row fragment">
+<p><img data-src="img/pose_benchmark_freely-moving_notitle.png" style="width: 260px; height: auto;"></p>
+<div>
+<p><strong>poseinterface</strong><br> <i class="fa-solid fa-globe" aria-label="globe"></i> <a href="https://poseinterface.neuroinformatics.dev/">poseinterface.neuroinformatics.dev</a><br> <i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/neuroinformatics-unit/poseinterface">neuroinformatics-unit/poseinterface</a><br> <i class="fa-solid fa-hand-point-right" aria-label="hand-point-right"></i> Let me know if you can contribute data.</p>
+</div>
+</div>
+<div class="link-row fragment">
+<p><img data-src="img/animals-in-motion-logo.png" style="height: 110px; width: auto;"></p>
+<div>
+<p><strong>Animals in Motion</strong><br> <i class="fa-solid fa-globe" aria-label="globe"></i> <a href="https://animals-in-motion.neuroinformatics.dev/">animals-in-motion.neuroinformatics.dev</a><br> <i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/neuroinformatics-unit/course-animals-in-motion">neuroinformatics-unit/course-animals-in-motion</a><br> <i class="fa-solid fa-hand-point-right" aria-label="hand-point-right"></i> Spread the word and apply for the 2027 edition.</p>
+</div>
+</div>
+</section>
+<section id="acknowledgements" class="slide level2 smaller">
+<h2>Acknowledgements</h2>
+<p><a href="https://neuroinformatics.dev">Neuroinformatics Unit (NIU)</a><br>
+Sofía Miñano, Chang Huan Lo, Alessandro Felder, Adam Tyson</p>
+<div class="fragment" style="margin-top: 30px;">
+<p><strong>Discussion partners (SWC &amp; GCNU)</strong><br>
+Sepi Keshavarzi, Loukia Katsouri, Mehul Rastogi, Anna Sadnicka, Laura Schwarz</p>
+</div>
+<div class="fragment" style="margin-top: 30px;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/acknowledgements_logos.png" class="quarto-figure quarto-figure-center" height="280"></p>
+</figure>
+</div>
+</div>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" style="font-size: 0.8em;" role="list">
+<div id="ref-ants_crispr_2017" class="csl-entry" role="listitem">
+<span>“<span>CRISPR</span> Ants Lose Ability to Smell.”</span> 2017. <em>Nature</em> 548 (7667): 263–63. <a href="https://doi.org/10.1038/d41586-017-02337-4">https://doi.org/10.1038/d41586-017-02337-4</a>.
+</div>
+<div id="ref-tapir_2023" class="csl-entry" role="listitem">
+Doersch, Carl, Yi Yang, Mel Vecerik, et al. 2023. <em><span>TAPIR</span>: <span>Tracking</span> <span>Any</span> <span>Point</span> with Per-Frame <span>Initialization</span> and Temporal <span>Refinement</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2306.08637">https://doi.org/10.48550/arXiv.2306.08637</a>.
+</div>
+<div id="ref-cotracker3_2024" class="csl-entry" role="listitem">
+Karaev, Nikita, Iurii Makarov, Jianyuan Wang, Natalia Neverova, Andrea Vedaldi, and Christian Rupprecht. 2024. <em><span>CoTracker3</span>: <span>Simpler</span> and <span>Better</span> <span>Point</span> <span>Tracking</span> by <span>Pseudo</span>-<span>Labelling</span> <span>Real</span> <span>Videos</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2410.11831">https://doi.org/10.48550/arXiv.2410.11831</a>.
+</div>
+<div id="ref-mathis_deeplabcut_2018" class="csl-entry" role="listitem">
+Mathis, Alexander, Pranav Mamidanna, Kevin M. Cury, et al. 2018. <span>“<span>DeepLabCut</span>: Markerless Pose Estimation of User-Defined Body Parts with Deep Learning.”</span> <em>Nature Neuroscience</em> 21 (9): 1281–89. <a href="https://doi.org/10.1038/s41593-018-0209-y">https://doi.org/10.1038/s41593-018-0209-y</a>.
+</div>
+<div id="ref-mathis_primer_2020" class="csl-entry" role="listitem">
+Mathis, Alexander, Steffen Schneider, Jessy Lauer, and Mackenzie Weygandt Mathis. 2020. <span>“A <span>Primer</span> on <span>Motion</span> <span>Capture</span> with <span>Deep</span> <span>Learning</span>: <span>Principles</span>, <span>Pitfalls</span>, and <span>Perspectives</span>.”</span> <em>Neuron</em> 108 (1): 44–65. <a href="https://doi.org/10.1016/j.neuron.2020.09.017">https://doi.org/10.1016/j.neuron.2020.09.017</a>.
+</div>
+<div id="ref-pereira_sleap_2022" class="csl-entry" role="listitem">
+Pereira, Talmo D., Nathaniel Tabris, Arie Matsliah, et al. 2022. <span>“<span>SLEAP</span>: <span>A</span> Deep Learning System for Multi-Animal Pose Tracking.”</span> <em>Nature Methods</em> 19 (4): 486–95. <a href="https://doi.org/10.1038/s41592-022-01426-1">https://doi.org/10.1038/s41592-022-01426-1</a>.
+</div>
+<div id="ref-tinbergen_study_1951" class="csl-entry" role="listitem">
+Tinbergen, Niko. 1951. <em>The <span>Study</span> of <span>Instinct</span></em>. Clarendon Press.
+</div>
+</div>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="img/logo_niu_light.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p>IBL-AIND-NIU retreat | 2025-10-15</p>
+<p>SWC Lab Meeting · 2026-12-16</p>
 </div>
 </div></div>
 
@@ -462,7 +3350,7 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
 'autoAnimateDuration': 0.5,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu","numbers":true},
 'chalkboard': {"buttons":true},
 'smaller': false,
  
@@ -718,7 +3606,8 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -727,8 +3616,69 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -742,6 +3692,7 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
@@ -811,7 +3762,6 @@ Niko Sirmpilatze, Sofía Miñano, Chang Huan Lo
         }
       });
       </script>
-    <script>videojs(video_shortcode_videojs_video1);</script>
     
 
 </body></html>
