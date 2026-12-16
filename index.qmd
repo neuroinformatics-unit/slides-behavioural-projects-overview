@@ -56,7 +56,6 @@ We can quantify *movements* through various tools:
 ::::::
 
 :::::: {.column width="50%"}
-<!-- r-stack overlays the GIFs so SLEAP replaces DLC in place -->
 ::::: {.r-stack}
 :::: {.fragment .fade-out fragment-index=1}
 ![[DeepLabCut](https://mlabofai.org/deeplabcut) [@mathis_deeplabcut_2018]](img/MousereachGIF.gif)
@@ -189,7 +188,6 @@ reliably mixed and matched to different needs.
 
 ## Supporting pose estimation at SWC
 
-<!-- Same-size layers: DLC+SLEAP logos give way to SLEAP alone when the bullets appear -->
 ::: {.r-stack}
 ![](img/neuroethology_workflow_pose_base.png){height=320}
 
@@ -317,7 +315,6 @@ See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html]
 
 ## Quick plots {.smaller}
 
-<!-- From the movement showcase video (movement-figures, cache/clean_viz): EPM mouse, 20 s trajectory, then whole-session occupancy -->
 ::: {.r-stack}
 ![](img/movement_epm_trajectory.png){height=500}
 
@@ -330,7 +327,6 @@ See also [movement.neuroinformatics.dev/latest/user_guide/movement_dataset.html]
 
 ## Cleaning tracks {.smaller}
 
-<!-- From the movement showcase video (movement-figures, cache/clean_viz), cropped to the plot: EPM mouse, tail tip, 240-260 s -->
 ::: {.columns}
 ::: {.column width="60%"}
 ::: {.r-stack}
@@ -358,8 +354,6 @@ Using [movement.filtering](https://movement.neuroinformatics.dev/latest/api/move
 
 ## Quantifying motion {.smaller}
 
-<!-- From the movement showcase video (movement-figures, s03_quantify, cache/bees): two bees, 2 s window.
-     The still is the window's last frame, with skeletons -->
 ::: {.columns}
 ::: {.column width="30%"}
 ![](img/movement_bees_still.png){style="margin-top: 40px;"}
@@ -414,7 +408,6 @@ show_repr(ds, height=300)
 :::
 
 ::: {.fragment}
-<!-- Shown, not run -->
 ```{.python code-line-numbers="false"}
 save_dataset(ds, "my_data_processed.nc")
 ```
@@ -505,7 +498,6 @@ Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroin
 
 ## Combining with neural time series {.smaller}
 
-<!-- Same canvas and size as "The broader picture", so the right column stays put -->
 ::: {.r-stack}
 ![](img/neuroethology_workflow_neural_column.png){height=550}
 :::
@@ -514,7 +506,6 @@ Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroin
 
 ![](img/pynapple_logo.png){.absolute top=471 left=513 height=50}
 
-<!-- The diagram fills the canvas, so the text is placed absolutely (top = vertical offset) -->
 ::: {.absolute top=115 left=0 width=480 .incremental}
 - Export any `movement` variable to [pynapple](https://pynapple.org/).
 - Compute tuning curves: place cells, head direction cells, etc.
@@ -525,7 +516,6 @@ Read Anna's blog post: [neuroinformatics.dev/gsoc-2026-movement](https://neuroin
 
 ## Behaviour segmentation? {.smaller}
 
-<!-- Same canvas and size as "The broader picture"; logos are layers on that canvas -->
 ::: {.r-stack}
 ![](img/neuroethology_workflow_segmentation_base.png){height=550}
 
@@ -604,7 +594,6 @@ A general-purpose framework for running and comparing pose estimators and point 
 
 ## Back to square 1 {.smaller}
 
-<!-- Left column is identical on the next slide, apart from the networks -->
 :::: {.columns}
 ::: {.column width="50%"}
 Pose estimation is great, but...
@@ -621,7 +610,6 @@ It doesn't solve all problems:
 :::
 ::::
 
-<!-- Institutes whose RSEs discussed these problems (AIND logo recoloured from white for a light slide) -->
 ::: {.absolute bottom=10 left=0 right=0 style="display: flex; justify-content: space-around; align-items: center;"}
 ![](img/ibl-core-logo.svg){height=90}
 
@@ -648,7 +636,6 @@ Which one works for your data?
 
 ## Comparing models {.smaller}
 
-<!-- Figures from the poseinterface deck, with their built-in headings cropped off (text below is editable) -->
 :::: {.columns}
 ::: {.column width="50%"}
 Comparing models is (very) hard!
@@ -679,7 +666,6 @@ Should we adopt point trackers like [TAPIR](https://deepmind-tapir.github.io/) o
 
 ## Our solution: poseinterface {.smaller}
 
-<!-- Each goal sits above its half of the poseinterface overview figure (docs/_static/poseinterface_overview.png) -->
 :::: {.columns}
 ::: {.column width="42%"}
 {{< fa database >}} **PoseMark**, a benchmark corpus with annotated videos.
@@ -706,7 +692,6 @@ Mission and roadmap: [poseinterface.neuroinformatics.dev/about.html](https://pos
 
 ## Call for data {.smaller}
 
-<!-- DRAFT wording: what PoseMark needs from SWC right now, and what contributors get -->
 :::: {.columns}
 ::: {.column width="42%"}
 {{< fa database >}} **PoseMark**, a benchmark corpus with annotated videos.
@@ -750,7 +735,6 @@ Sharmi Seshamani, Shailaja Akella, Hilda Azimi
 :::
 :::
 
-<!-- Same logo row as "Back to square 1" -->
 ::: {.absolute bottom=10 left=0 right=0 style="display: flex; justify-content: space-around; align-items: center;"}
 ![](img/ibl-core-logo.svg){height=90}
 
